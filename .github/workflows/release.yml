@@ -1,0 +1,151 @@
+name: Build, Test & Release Windows (.exe)
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-release:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build application (TypeScript)
+        run: npm run build
+
+      - name: Run unit tests (Vitest)
+        run: npm test
+
+      - name: Install Playwright Chromium
+        run: npx playwright install chromium
+
+      - name: Run Playwright E2E tests
+        run: npm run test:e2e
+
+      - name: Upload E2E test artifacts on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-e2e-debug
+          path: |
+            test-results/
+            playwright-report/
+          if-no-files-found: ignore
+
+      - name: Read package version
+        id: version
+        shell: pwsh
+        run: |
+          $pkg = Get-Content -Raw "package.json" | ConvertFrom-Json
+          $pkgVersion = $pkg.version
+          Write-Host "Package version: $pkgVersion"
+          "pkg_version=$pkgVersion" >> $env:GITHUB_OUTPUT
+
+      - name: Package Windows installers (.exe with and without password)
+        shell: pwsh
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+          PKG_VERSION: ${{ steps.version.outputs.pkg_version }}
+        run: |
+          New-Item -ItemType Directory -Force -Path "release-artifacts" | Out-Null
+
+          # 1. Build installer WITH password protection (build/installer.nsh -> 2025)
+          Write-Host "Building Horizon Lait installer WITH password..."
+          npx electron-builder --win --publish never "--config.nsis.artifactName=Horizon Lait Setup $env:PKG_VERSION (with-password).exe"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Get-ChildItem -Path "release" -File | Where-Object { $_.Extension -in ".exe", ".blockmap" } | Copy-Item -Destination "release-artifacts" -Force
+
+          # 2. Build installer WITHOUT password protection
+          Write-Host "Building Horizon Lait installer WITHOUT password..."
+          $backupNsh = Join-Path $env:TEMP "installer.nsh.bak"
+          if (Test-Path "build/installer.nsh") {
+            Move-Item -Force "build/installer.nsh" $backupNsh
+          }
+          node -e "const fs=require('fs'); const p=JSON.parse(fs.readFileSync('package.json','utf8')); if (p.build && p.build.nsis) { delete p.build.nsis.include; } fs.writeFileSync('package.json', JSON.stringify(p, null, 2) + '\n');"
+          if (Test-Path "release") {
+            Remove-Item -Recurse -Force "release"
+          }
+          try {
+            npx electron-builder --win --publish never "--config.nsis.artifactName=Horizon Lait Setup $env:PKG_VERSION (no-password).exe"
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            Get-ChildItem -Path "release" -File | Where-Object { $_.Extension -in ".exe", ".blockmap" } | Copy-Item -Destination "release-artifacts" -Force
+          } finally {
+            if (Test-Path $backupNsh) {
+              Move-Item -Force $backupNsh "build/installer.nsh"
+            }
+            git checkout -- package.json
+          }
+
+      - name: Create or update GitHub Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PKG_VERSION: ${{ steps.version.outputs.pkg_version }}
+        run: |
+          $tag = "v$env:PKG_VERSION"
+          $shortSha = "${{ github.sha }}".Substring(0, 7)
+          $title = "Horizon Lait v$env:PKG_VERSION"
+          $notes = @"
+          Automated Windows Desktop release for **Horizon Lait v$env:PKG_VERSION** (Centre de Collecte de Lait).
+
+          Includes both Windows installers:
+          - **With password installer** (``Horizon Lait Setup $env:PKG_VERSION (with-password).exe`` — requires installation password)
+          - **Without password installer** (``Horizon Lait Setup $env:PKG_VERSION (no-password).exe`` — standard installer)
+
+          - **Version:** ``v$env:PKG_VERSION``
+          - **Commit:** ``$shortSha`` (${{ github.ref_name }})
+          - **TypeScript Build, Vitest Unit & Playwright E2E Tests:** Passed
+          - **Workflow Run:** ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          "@
+
+          $assets = @(Get-ChildItem -Path "release-artifacts" -File | Where-Object { $_.Extension -in ".exe", ".blockmap" } | Select-Object -ExpandProperty FullName)
+          if ($assets.Count -eq 0) {
+            Write-Error "No .exe artifacts found in release-artifacts/ directory."
+            exit 1
+          }
+          Write-Host "Artifacts to upload for ${tag}:"
+          $assets | ForEach-Object { Write-Host "  - $_" }
+
+          git tag -f $tag ${{ github.sha }}
+          git push origin "refs/tags/$tag" --force
+
+          $PSNativeCommandUseErrorActionPreference = $false
+          $existingJson = gh release view $tag --json assets 2>$null
+          $releaseExists = ($LASTEXITCODE -eq 0)
+          $PSNativeCommandUseErrorActionPreference = $true
+
+          if ($releaseExists) {
+            Write-Host "Updating existing '$tag' release..."
+            $existing = $existingJson | ConvertFrom-Json
+            foreach ($oldAsset in $existing.assets) {
+              Write-Host "Removing old asset: $($oldAsset.name)"
+              gh release delete-asset $tag $oldAsset.name --yes
+            }
+            gh release upload $tag $assets --clobber
+            gh release edit $tag --title $title --notes $notes --latest
+          } else {
+            Write-Host "Creating new '$tag' release..."
+            gh release create $tag $assets --title $title --notes $notes --latest
+          }

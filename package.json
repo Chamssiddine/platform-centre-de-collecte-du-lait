@@ -1,0 +1,58 @@
+{
+  "name": "platform-centre-de-collecte-du-lait",
+  "version": "1.0.0",
+  "description": "Horizon Lait — Plateforme Moderne de Gestion de Centre de Collecte de Lait",
+  "main": "electron/main.cjs",
+  "type": "module",
+  "scripts": {
+    "build": "node node_modules/typescript/bin/tsc",
+    "watch": "tsc -w",
+    "dev": "concurrently \"tsc -w\" \"node node_modules/serve/build/main.js . -l 4175\"",
+    "start": "node node_modules/serve/build/main.js . -l 4175",
+    "electron:dev": "npm run build && electron .",
+    "dist:win": "npm run build && electron-builder --win --publish never",
+    "test": "node node_modules/vitest/vitest.mjs run",
+    "test:watch": "node node_modules/vitest/vitest.mjs",
+    "test:e2e": "playwright test",
+    "test:e2e:headed": "playwright test --headed",
+    "test:all": "npm run build && npm test && npm run test:e2e"
+  },
+  "build": {
+    "appId": "com.horizonpesage.collecte-lait",
+    "productName": "Horizon Lait",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "index.html",
+      "style.css",
+      "horizon.png"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "horizon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "include": "build/installer.nsh"
+    }
+  },
+  "author": "Horizon Pesage",
+  "license": "ISC",
+  "devDependencies": {
+    "@playwright/test": "^1.59.1",
+    "concurrently": "^9.1.2",
+    "electron": "^42.0.1",
+    "electron-builder": "^26.15.3",
+    "fake-indexeddb": "^6.2.5",
+    "jsdom": "^29.1.1",
+    "typescript": "^6.0.3",
+    "vitest": "^3.0.0"
+  },
+  "dependencies": {
+    "serve": "^14.2.6"
+  }
+}
