@@ -5,13 +5,16 @@
 !define INSTALL_PASSWORD "2025"
 
 !macro customInit
-  ; Require /PASSWORD=2025 if launched in silent mode (/S)
+  ; In silent mode (/S): allow automatic OTA updates & rollbacks on an already-authorized
+  ; installation ($INSTDIR\Horizon Lait.exe exists), otherwise require /PASSWORD=2025.
   ${If} ${Silent}
-    ${GetParameters} $R0
-    ${GetOptions} $R0 "/PASSWORD=" $R1
-    StrCmpS $R1 "${INSTALL_PASSWORD}" +3 0
-      SetErrorLevel 1
-      Quit
+    ${IfNot} ${FileExists} "$INSTDIR\Horizon Lait.exe"
+      ${GetParameters} $R0
+      ${GetOptions} $R0 "/PASSWORD=" $R1
+      StrCmpS $R1 "${INSTALL_PASSWORD}" +3 0
+        SetErrorLevel 1
+        Quit
+    ${EndIf}
   ${EndIf}
 !macroend
 
@@ -24,6 +27,11 @@
   Page custom PasswordPageCreate PasswordPageLeave
 
   Function PasswordPageCreate
+    ; Skip interactive password prompt if updating an already-authorized installation
+    ${If} ${FileExists} "$INSTDIR\Horizon Lait.exe"
+      Abort
+    ${EndIf}
+
     !insertmacro MUI_HEADER_TEXT "Mot de passe requis" "Veuillez saisir le mot de passe pour continuer l'installation."
 
     nsDialogs::Create 1018

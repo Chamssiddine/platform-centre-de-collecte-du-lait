@@ -12,6 +12,14 @@ import { icon } from '../icons.js';
 import { enterDemoMode, exitDemoMode, seedDemoData } from '../seed.js';
 import { reloadSnapshot, state } from '../state.js';
 import type { AppSnapshot, BackupRecord } from '../types.js';
+import {
+  checkForUpdates,
+  downloadAndPrepareUpdate,
+  installDownloadedUpdate,
+  loadAvailableReleases,
+  rollbackToVersion,
+  updaterState,
+} from '../updater.js';
 import { esc, openImportExcelModal, openModal, showConfirm, showToast } from '../ui.js';
 
 function openSafeResetModal(): void {
@@ -220,6 +228,124 @@ export function renderSettingsScreen(container: HTMLElement): void {
         </div>
       </div>
 
+      <!-- Full-Width OTA Updates & Rollback Card -->
+      <div class="card" id="otaUpdateCard" style="margin-bottom:16px">
+        <div class="card-head">
+          <div>
+            <h3>${icon('download', 16)} Mises à jour (OTA) & Rollback de Version</h3>
+            <span class="card-sub">
+              Version installée : <strong>v${esc(updaterState.currentVersion)}</strong> ·
+              Mise à jour automatique sur Internet et retour possible à toute version antérieure (sauvegarde auto avant chaque changement)
+            </span>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <span class="badge ${
+              updaterState.status === 'available' ? 'badge-teal' :
+              updaterState.status === 'downloaded' ? 'badge-emerald' :
+              updaterState.status === 'error' ? 'badge-rose' :
+              updaterState.status === 'downloading' || updaterState.status === 'rolling-back' ? 'badge-amber' :
+              'badge-slate'
+            }" id="otaStatusBadge">
+              ${
+                updaterState.status === 'available' ? `v${esc(updaterState.availableVersion)} disponible` :
+                updaterState.status === 'downloaded' ? `v${esc(updaterState.availableVersion)} prête` :
+                updaterState.status === 'downloading' ? `Téléchargement ${updaterState.percent}%` :
+                updaterState.status === 'rolling-back' ? `Rollback ${updaterState.percent}%` :
+                updaterState.status === 'checking' ? 'Vérification...' :
+                updaterState.status === 'error' ? 'Erreur / Hors-ligne' :
+                'À jour'
+              }
+            </span>
+            ${updaterState.supported ? `
+              <button type="button" class="btn btn-secondary btn-sm" id="btnCheckUpdates" ${updaterState.status === 'checking' ? 'disabled' : ''}>
+                ${icon('refresh', 14)} Vérifier les mises à jour
+              </button>
+              ${updaterState.status === 'available' ? `
+                <button type="button" class="btn btn-primary btn-sm" id="btnDownloadUpdate">
+                  ${icon('download', 14)} Mettre à jour vers v${esc(updaterState.availableVersion)}
+                </button>
+              ` : ''}
+              ${updaterState.status === 'downloaded' ? `
+                <button type="button" class="btn btn-success btn-sm" id="btnInstallUpdate">
+                  ${icon('refresh', 14)} Redémarrer & Installer v${esc(updaterState.availableVersion)}
+                </button>
+              ` : ''}
+            ` : '<span class="badge badge-slate">Mode Navigateur (OTA actif sur Desktop Electron)</span>'}
+          </div>
+        </div>
+
+        ${updaterState.message ? `
+          <div style="margin-bottom:10px;font-size:12.5px;color:var(--text-secondary)" id="otaStatusMessage">${esc(updaterState.message)}</div>
+        ` : ''}
+
+        ${updaterState.status === 'downloading' || updaterState.status === 'rolling-back' ? `
+          <div class="progress-track" style="margin-bottom:12px">
+            <div class="progress-fill" style="width:${updaterState.percent}%"></div>
+          </div>
+        ` : ''}
+
+        <div class="backup-schedule-bar" style="margin-bottom:12px">
+          <label class="toggle-row">
+            <input type="checkbox" id="setAutoUpdateCheck" ${s.autoUpdateCheck !== false ? 'checked' : ''} />
+            <span><strong>Vérifier automatiquement les mises à jour au démarrage</strong></span>
+          </label>
+          <span class="sub-cell" style="margin-left:auto">
+            ${icon('shield', 13)} Un rollback vers une version précédente est possible ci-dessous sans perte de données.
+          </span>
+          ${updaterState.supported ? `
+            <button type="button" class="btn btn-ghost btn-sm" id="btnLoadReleases">
+              ${icon('history', 14)} Charger l'historique des versions (Rollback)
+            </button>
+          ` : ''}
+        </div>
+
+        ${updaterState.supported ? `
+          <div class="table-wrap">
+            <table class="data-table compact" id="releasesRollbackTable">
+              <thead>
+                <tr>
+                  <th>Version</th>
+                  <th>Date de publication</th>
+                  <th>Statut</th>
+                  <th class="num">Taille</th>
+                  <th class="num" style="width:190px">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${!updaterState.releasesLoaded ? `
+                  <tr><td colspan="5" class="empty-cell">Cliquez sur « Charger l'historique des versions (Rollback) » pour voir toutes les versions publiées et revenir en arrière si besoin.</td></tr>
+                ` : updaterState.releasesError ? `
+                  <tr><td colspan="5" class="empty-cell text-rose">${esc(updaterState.releasesError)}</td></tr>
+                ` : updaterState.releases.length === 0 ? `
+                  <tr><td colspan="5" class="empty-cell">Aucune version publiée trouvée sur GitHub Releases.</td></tr>
+                ` : updaterState.releases.map((rel, idx) => {
+                  const dateLabel = rel.publishedAt ? rel.publishedAt.slice(0, 10) : '—';
+                  const relBadge =
+                    rel.relation === 'current' ? '<span class="badge badge-emerald">Version installée</span>' :
+                    rel.relation === 'newer' ? '<span class="badge badge-teal">Nouvelle version</span>' :
+                    '<span class="badge badge-amber">Antérieure (Rollback)</span>';
+                  return `
+                    <tr>
+                      <td><strong>${esc(rel.tag)}</strong></td>
+                      <td class="muted">${esc(dateLabel)}</td>
+                      <td>${relBadge}</td>
+                      <td class="num muted">${rel.sizeBytes ? formatBytes(rel.sizeBytes) : '—'}</td>
+                      <td class="num actions-cell">
+                        ${rel.relation === 'current' ? '<span class="muted">Actuelle</span>' :
+                          !rel.downloadUrl ? '<span class="muted">Sans .exe</span>' :
+                          rel.relation === 'newer'
+                            ? `<button type="button" class="btn btn-primary btn-xs" data-apply-release="${idx}">${icon('download', 12)} Mettre à jour</button>`
+                            : `<button type="button" class="btn btn-secondary btn-xs" data-apply-release="${idx}">${icon('rotateCcw', 12)} Rollback v${esc(rel.version)}</button>`}
+                      </td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        ` : ''}
+      </div>
+
       <!-- Full-Width Scheduled Daily & 1-Click Backup Vault -->
       <div class="card" id="backupScheduleCard">
         <div class="card-head">
@@ -351,6 +477,53 @@ export function renderSettingsScreen(container: HTMLElement): void {
 
   // Wire guides button
   (container.querySelector('#btnSettingsOpenGuides') as HTMLElement).onclick = () => openGuidesMenuModal();
+
+  // Wire OTA Update & Rollback controls
+  const autoUpdCb = container.querySelector('#setAutoUpdateCheck') as HTMLInputElement | null;
+  if (autoUpdCb) {
+    autoUpdCb.onchange = async () => {
+      const cur = await db.settings.get();
+      await db.settings.save({ ...cur, autoUpdateCheck: autoUpdCb.checked });
+      await reloadSnapshot();
+      showToast(autoUpdCb.checked ? 'Vérification auto des mises à jour activée.' : 'Vérification auto désactivée.', 'info');
+    };
+  }
+  const chkBtn = container.querySelector('#btnCheckUpdates') as HTMLElement | null;
+  if (chkBtn) chkBtn.onclick = () => { void checkForUpdates(); };
+
+  const dlUpdBtn = container.querySelector('#btnDownloadUpdate') as HTMLElement | null;
+  if (dlUpdBtn) {
+    dlUpdBtn.onclick = async () => {
+      const res = await downloadAndPrepareUpdate();
+      if (!res.ok && res.error) showToast(res.error, 'error');
+    };
+  }
+  const instUpdBtn = container.querySelector('#btnInstallUpdate') as HTMLElement | null;
+  if (instUpdBtn) instUpdBtn.onclick = () => { void installDownloadedUpdate(); };
+
+  const loadRelBtn = container.querySelector('#btnLoadReleases') as HTMLElement | null;
+  if (loadRelBtn) {
+    loadRelBtn.onclick = async () => {
+      await loadAvailableReleases();
+      showToast('Historique des versions actualisé.', 'info');
+    };
+  }
+  container.querySelectorAll('[data-apply-release]').forEach(btn => {
+    (btn as HTMLElement).onclick = async () => {
+      const idx = parseInt((btn as HTMLElement).dataset.applyRelease || '-1', 10);
+      const rel = updaterState.releases[idx];
+      if (!rel) return;
+      const isRollback = rel.relation === 'older';
+      const title = isRollback ? `Rollback vers v${rel.version}` : `Mettre à jour vers v${rel.version}`;
+      const msg = isRollback
+        ? `Revenir à la version antérieure v${rel.version} ? Une sauvegarde automatique de vos données sera créée avant le redémarrage.`
+        : `Installer la version v${rel.version} ? Une sauvegarde automatique de vos données sera créée avant le redémarrage.`;
+      if (!await showConfirm(title, msg, isRollback ? `Rollback v${rel.version}` : `Installer v${rel.version}`)) return;
+      const res = await rollbackToVersion(rel);
+      if (res.ok) showToast(`Installation de v${rel.version} lancée...`, 'info');
+      else if (res.error) showToast(res.error, 'error');
+    };
+  });
 
   // Save Center & Tariffs
   (container.querySelector('#btnSaveSettings') as HTMLElement).onclick = async () => {

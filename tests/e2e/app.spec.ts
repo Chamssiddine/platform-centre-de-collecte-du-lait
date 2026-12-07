@@ -372,4 +372,154 @@ test.describe('Horizon Lait (Standalone Milk App) — Full E2E Suite', () => {
     await expect(frame.locator('body')).toContainText('Signature');
     await page.click('#pdfCloseBtn');
   });
+
+  test('10. OTA Auto-Updates (Topbar Update Button) & 1-Click Version Rollback with Safety Backup', async ({ page }) => {
+    await page.addInitScript(() => {
+      let statusCb: ((p: any) => void) | null = null;
+      const calls: { download: number; install: number; rollback: any[] } = {
+        download: 0,
+        install: 0,
+        rollback: [],
+      };
+      (window as any).__otaCalls = calls;
+      (window as any).__emitUpdateStatus = (payload: any) => {
+        if (statusCb) statusCb(payload);
+      };
+      (window as any).electronAPI = {
+        getAppVersion: async () => '1.0.1',
+        checkForUpdates: async () => {
+          if (statusCb) {
+            statusCb({
+              status: 'available',
+              availableVersion: '1.0.2',
+              message: 'Nouvelle version v1.0.2 disponible !',
+            });
+          }
+          return { ok: true };
+        },
+        downloadUpdate: async () => {
+          calls.download += 1;
+          if (statusCb) {
+            statusCb({
+              status: 'downloading',
+              availableVersion: '1.0.2',
+              percent: 65,
+              message: 'Téléchargement 65%...',
+            });
+          }
+          return { ok: true };
+        },
+        installUpdateNow: async () => {
+          calls.install += 1;
+          return { ok: true };
+        },
+        listReleases: async () => ({
+          ok: true,
+          currentVersion: '1.0.1',
+          releases: [
+            {
+              tag: 'v1.0.2',
+              version: '1.0.2',
+              name: 'Horizon Lait v1.0.2',
+              publishedAt: '2026-12-10T10:00:00Z',
+              notes: 'New features',
+              downloadUrl: 'https://example.com/Horizon-Lait-Setup-1.0.2.exe',
+              filename: 'Horizon-Lait-Setup-1.0.2.exe',
+              sizeBytes: 85_000_000,
+              relation: 'newer',
+            },
+            {
+              tag: 'v1.0.1',
+              version: '1.0.1',
+              name: 'Horizon Lait v1.0.1',
+              publishedAt: '2026-12-08T10:00:00Z',
+              notes: 'Current version',
+              downloadUrl: 'https://example.com/Horizon-Lait-Setup-1.0.1.exe',
+              filename: 'Horizon-Lait-Setup-1.0.1.exe',
+              sizeBytes: 84_000_000,
+              relation: 'current',
+            },
+            {
+              tag: 'v1.0.0',
+              version: '1.0.0',
+              name: 'Horizon Lait v1.0.0',
+              publishedAt: '2026-12-01T10:00:00Z',
+              notes: 'Initial release',
+              downloadUrl: 'https://example.com/Horizon-Lait-Setup-1.0.0.exe',
+              filename: 'Horizon-Lait-Setup-1.0.0.exe',
+              sizeBytes: 83_000_000,
+              relation: 'older',
+            },
+          ],
+        }),
+        rollbackToRelease: async (payload: any) => {
+          calls.rollback.push(payload);
+          return { ok: true };
+        },
+        onUpdateStatus: (cb: (p: any) => void) => {
+          statusCb = cb;
+          (window as any).__otaListenerReady = true;
+          return () => { statusCb = null; };
+        },
+      };
+    });
+
+    await page.goto('/');
+    await expect(page.locator('.topbar')).toBeVisible();
+    await page.waitForFunction(() => (window as any).__otaListenerReady === true);
+
+    // Initially no topbar update button until update is detected
+    await expect(page.locator('#btnHeaderUpdate')).toHaveCount(0);
+
+    // Trigger available update event -> Topbar Update button appears immediately
+    await page.evaluate(() => {
+      (window as any).__emitUpdateStatus({
+        status: 'available',
+        availableVersion: '1.0.2',
+        message: 'Nouvelle version v1.0.2 disponible !',
+      });
+    });
+    await expect(page.locator('#btnHeaderUpdate')).toBeVisible();
+    await expect(page.locator('#btnHeaderUpdate')).toContainText('Mettre à jour v1.0.2');
+
+    // Click topbar Update button -> starts download & shows progress %
+    await page.click('#btnHeaderUpdate');
+    await expect(page.locator('#btnHeaderUpdate')).toContainText('Mise à jour 65%');
+
+    // Simulate download finished -> button turns green "Redémarrer (v1.0.2)"
+    await page.evaluate(() => {
+      (window as any).__emitUpdateStatus({
+        status: 'downloaded',
+        availableVersion: '1.0.2',
+        percent: 100,
+        message: 'Mise à jour v1.0.2 prête !',
+      });
+    });
+    await expect(page.locator('#btnHeaderUpdate')).toContainText('Redémarrer (v1.0.2)');
+    await page.click('#btnHeaderUpdate');
+
+    // Navigate to Settings -> verify OTA & Rollback panel shows v1.0.1 and release history
+    await page.click('[data-nav="settings"]');
+    await expect(page.locator('#otaUpdateCard')).toContainText('v1.0.1');
+    await expect(page.locator('#otaUpdateCard')).toContainText('rollback');
+
+    await page.click('#btnLoadReleases');
+    await expect(page.locator('#releasesRollbackTable')).toContainText('v1.0.2');
+    await expect(page.locator('#releasesRollbackTable')).toContainText('v1.0.1');
+    await expect(page.locator('#releasesRollbackTable')).toContainText('Antérieure (Rollback)');
+
+    // Click Rollback v1.0.0 and confirm -> triggers rollbackToRelease and creates a safety backup
+    await page.click('#releasesRollbackTable button:has-text("Rollback v1.0.0")');
+    await page.click('#confirmOk');
+
+    const calls = await page.evaluate(() => (window as any).__otaCalls);
+    expect(calls.download).toBe(1);
+    expect(calls.install).toBe(1);
+    expect(calls.rollback).toHaveLength(1);
+    expect(calls.rollback[0].version).toBe('1.0.0');
+
+    // Safety backups were automatically created in Backup Vault
+    await expect(page.locator('#backupHistoryTable')).toContainText('Sécurité avant mise à jour v1.0.2');
+    await expect(page.locator('#backupHistoryTable')).toContainText('Sécurité avant rollback vers v1.0.0');
+  });
 });

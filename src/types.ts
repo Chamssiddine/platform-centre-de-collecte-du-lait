@@ -244,6 +244,8 @@ export interface AppSettings {
   backupFolder?: string;
   /** YYYY-MM-DD of the last completed daily auto-backup */
   lastAutoBackupDate?: string;
+  /** Automatically check GitHub Releases for OTA updates on startup (Electron desktop) */
+  autoUpdateCheck?: boolean;
 }
 
 export interface ProducerMonthStatement {

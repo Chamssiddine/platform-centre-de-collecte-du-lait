@@ -1,14 +1,199 @@
 const { app, BrowserWindow, ipcMain, dialog } = require('electron');
+const { spawn } = require('child_process');
+const https = require('https');
 const path = require('path');
 const fs = require('fs');
 const os = require('os');
 const crypto = require('crypto');
+
+let autoUpdater = null;
+try {
+  ({ autoUpdater } = require('electron-updater'));
+} catch {
+  autoUpdater = null;
+}
+
+const GITHUB_OWNER = 'Chamssiddine';
+const GITHUB_REPO = 'platform-centre-de-collecte-du-lait';
+
+function compareSemver(a, b) {
+  const pa = String(a || '0.0.0').replace(/^v/i, '').split('-')[0].split('.').map(Number);
+  const pb = String(b || '0.0.0').replace(/^v/i, '').split('-')[0].split('.').map(Number);
+  for (let i = 0; i < 3; i++) {
+    const diff = (pa[i] || 0) - (pb[i] || 0);
+    if (diff !== 0) return diff;
+  }
+  return 0;
+}
+
+function httpsGetJson(url) {
+  return new Promise((resolve, reject) => {
+    const req = https.get(
+      url,
+      {
+        headers: {
+          'User-Agent': `Horizon-Lait/${app.getVersion()}`,
+          Accept: 'application/vnd.github+json',
+        },
+        timeout: 15000,
+      },
+      (res) => {
+        if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
+          res.resume();
+          resolve(httpsGetJson(res.headers.location));
+          return;
+        }
+        if (res.statusCode !== 200) {
+          res.resume();
+          reject(new Error(`GitHub API HTTP ${res.statusCode}`));
+          return;
+        }
+        let body = '';
+        res.setEncoding('utf8');
+        res.on('data', (chunk) => { body += chunk; });
+        res.on('end', () => {
+          try { resolve(JSON.parse(body)); }
+          catch (err) { reject(err); }
+        });
+      }
+    );
+    req.on('error', reject);
+    req.on('timeout', () => { req.destroy(); reject(new Error('Délai dépassé')); });
+  });
+}
+
+function downloadFileWithProgress(url, destPath, onProgress, redirects = 0) {
+  return new Promise((resolve, reject) => {
+    if (redirects > 5) {
+      reject(new Error('Trop de redirections'));
+      return;
+    }
+    const req = https.get(
+      url,
+      { headers: { 'User-Agent': `Horizon-Lait/${app.getVersion()}` }, timeout: 60000 },
+      (res) => {
+        if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
+          res.resume();
+          resolve(downloadFileWithProgress(res.headers.location, destPath, onProgress, redirects + 1));
+          return;
+        }
+        if (res.statusCode !== 200) {
+          res.resume();
+          reject(new Error(`Téléchargement échoué (HTTP ${res.statusCode})`));
+          return;
+        }
+        const total = parseInt(res.headers['content-length'] || '0', 10) || 0;
+        let received = 0;
+        const out = fs.createWriteStream(destPath);
+        res.on('data', (chunk) => {
+          received += chunk.length;
+          if (total > 0 && onProgress) {
+            onProgress(Math.min(100, Math.round((received / total) * 100)));
+          }
+        });
+        res.pipe(out);
+        out.on('finish', () => out.close(() => resolve(destPath)));
+        out.on('error', (err) => {
+          try { fs.unlinkSync(destPath); } catch {}
+          reject(err);
+        });
+      }
+    );
+    req.on('error', reject);
+    req.on('timeout', () => { req.destroy(); reject(new Error('Téléchargement interrompu (timeout)')); });
+  });
+}
+
+async function fetchGitHubReleases() {
+  const raw = await httpsGetJson(
+    `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/releases?per_page=12`
+  );
+  const current = app.getVersion();
+  const list = Array.isArray(raw) ? raw : [];
+  return list
+    .filter((r) => !r.draft)
+    .map((r) => {
+      const version = String(r.tag_name || r.name || '').replace(/^v/i, '').trim();
+      const assets = Array.isArray(r.assets) ? r.assets : [];
+      const exeAsset =
+        assets.find((a) => /\.exe$/i.test(a.name) && /with-password/i.test(a.name)) ||
+        assets.find((a) => /\.exe$/i.test(a.name));
+      const cmp = compareSemver(version, current);
+      return {
+        tag: r.tag_name || `v${version}`,
+        version,
+        name: r.name || r.tag_name || version,
+        publishedAt: r.published_at || r.created_at || '',
+        notes: String(r.body || '').slice(0, 400),
+        downloadUrl: exeAsset ? exeAsset.browser_download_url : '',
+        filename: exeAsset ? exeAsset.name : '',
+        sizeBytes: exeAsset ? exeAsset.size : 0,
+        relation: cmp === 0 ? 'current' : cmp > 0 ? 'newer' : 'older',
+      };
+    })
+    .filter((r) => r.version);
+}
 
 const gotLock = app.requestSingleInstanceLock();
 if (!gotLock) {
   app.quit();
 } else {
   let mainWindow = null;
+
+  function emitUpdateStatus(payload) {
+    if (mainWindow && !mainWindow.isDestroyed()) {
+      mainWindow.webContents.send('update-status', {
+        currentVersion: app.getVersion(),
+        ...payload,
+      });
+    }
+  }
+
+  function setupAutoUpdater() {
+    if (!autoUpdater) return;
+    autoUpdater.autoDownload = false;
+    autoUpdater.autoInstallOnAppQuit = true;
+    autoUpdater.allowDowngrade = true;
+
+    autoUpdater.on('checking-for-update', () => {
+      emitUpdateStatus({ status: 'checking', message: 'Recherche de mises à jour...' });
+    });
+    autoUpdater.on('update-available', (info) => {
+      emitUpdateStatus({
+        status: 'available',
+        availableVersion: info.version,
+        releaseDate: info.releaseDate || '',
+        message: `Nouvelle version v${info.version} disponible.`,
+      });
+    });
+    autoUpdater.on('update-not-available', () => {
+      emitUpdateStatus({
+        status: 'not-available',
+        message: `Vous utilisez déjà la dernière version (v${app.getVersion()}).`,
+      });
+    });
+    autoUpdater.on('download-progress', (prog) => {
+      emitUpdateStatus({
+        status: 'downloading',
+        percent: Math.round(prog.percent || 0),
+        message: `Téléchargement : ${Math.round(prog.percent || 0)}%`,
+      });
+    });
+    autoUpdater.on('update-downloaded', (info) => {
+      emitUpdateStatus({
+        status: 'downloaded',
+        availableVersion: info.version,
+        percent: 100,
+        message: `Version v${info.version} prête à être installée.`,
+      });
+    });
+    autoUpdater.on('error', (err) => {
+      emitUpdateStatus({
+        status: 'error',
+        message: `Vérification impossible : ${err && err.message ? err.message : 'Hors-ligne'}`,
+      });
+    });
+  }
 
   app.on('second-instance', () => {
     if (mainWindow) {
@@ -37,6 +222,108 @@ if (!gotLock) {
 
     ipcMain.on('app-reload', () => {
       if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.reloadIgnoringCache();
+    });
+
+    ipcMain.handle('get-app-version', () => app.getVersion());
+
+    ipcMain.handle('check-for-updates', async () => {
+      if (autoUpdater && app.isPackaged) {
+        try {
+          const res = await autoUpdater.checkForUpdates();
+          return { ok: true, version: res?.updateInfo?.version || app.getVersion() };
+        } catch (err) {
+          emitUpdateStatus({ status: 'error', message: `Hors-ligne ou erreur : ${err?.message || err}` });
+          return { ok: false, error: String(err?.message || err) };
+        }
+      }
+      // Fallback when running unpackaged (dev) — query GitHub Releases directly so UI still works
+      emitUpdateStatus({ status: 'checking', message: 'Recherche sur GitHub Releases...' });
+      try {
+        const releases = await fetchGitHubReleases();
+        const newer = releases.find((r) => r.relation === 'newer');
+        if (newer) {
+          emitUpdateStatus({
+            status: 'available',
+            availableVersion: newer.version,
+            releaseDate: newer.publishedAt,
+            downloadUrl: newer.downloadUrl,
+            filename: newer.filename,
+            message: `Nouvelle version v${newer.version} disponible.`,
+          });
+        } else {
+          emitUpdateStatus({
+            status: 'not-available',
+            message: `Application à jour (v${app.getVersion()}).`,
+          });
+        }
+        return { ok: true, releases };
+      } catch (err) {
+        emitUpdateStatus({ status: 'error', message: `Vérification impossible : ${err?.message || 'Hors-ligne'}` });
+        return { ok: false, error: String(err?.message || err) };
+      }
+    });
+
+    ipcMain.handle('download-update', async () => {
+      if (autoUpdater && app.isPackaged) {
+        await autoUpdater.downloadUpdate();
+        return { ok: true };
+      }
+      return { ok: false, error: 'Téléchargement OTA disponible uniquement dans l’application Windows installée.' };
+    });
+
+    ipcMain.handle('install-update-now', () => {
+      if (autoUpdater && app.isPackaged) {
+        autoUpdater.quitAndInstall(false, true);
+        return { ok: true };
+      }
+      return { ok: false, error: 'Installation OTA disponible uniquement dans l’application Windows installée.' };
+    });
+
+    ipcMain.handle('list-releases', async () => {
+      try {
+        const releases = await fetchGitHubReleases();
+        return { ok: true, currentVersion: app.getVersion(), releases };
+      } catch (err) {
+        return { ok: false, currentVersion: app.getVersion(), releases: [], error: String(err?.message || err) };
+      }
+    });
+
+    ipcMain.handle('rollback-to-release', async (_event, { version, downloadUrl, filename }) => {
+      if (!downloadUrl) {
+        return { ok: false, error: 'Aucun installateur Windows (.exe) trouvé pour cette version.' };
+      }
+      try {
+        const safeFile = path.basename(filename || `Horizon-Lait-${version}.exe`);
+        const dest = path.join(os.tmpdir(), `hl-rollback-${Date.now()}-${safeFile}`);
+        emitUpdateStatus({
+          status: 'rolling-back',
+          availableVersion: version,
+          percent: 0,
+          message: `Téléchargement de la version v${version}...`,
+        });
+        await downloadFileWithProgress(downloadUrl, dest, (percent) => {
+          emitUpdateStatus({
+            status: 'rolling-back',
+            availableVersion: version,
+            percent,
+            message: `Téléchargement v${version} : ${percent}%`,
+          });
+        });
+        const stat = fs.statSync(dest);
+        if (!stat.size) throw new Error('Fichier téléchargé vide');
+
+        // Launch NSIS installer silently (/S) to install target version & relaunch Horizon Lait
+        const child = spawn(dest, ['/S'], { detached: true, stdio: 'ignore' });
+        child.unref();
+        setTimeout(() => app.quit(), 400);
+        return { ok: true, installerPath: dest };
+      } catch (err) {
+        emitUpdateStatus({
+          status: 'error',
+          message: `Échec du rollback v${version} : ${err?.message || err}`,
+        });
+        return { ok: false, error: String(err?.message || err) };
+      }
     });
 
     ipcMain.handle('get-default-backup-folder', () => {
@@ -89,6 +376,9 @@ if (!gotLock) {
     });
   }
 
-  app.whenReady().then(createWindow);
+  app.whenReady().then(() => {
+    setupAutoUpdater();
+    createWindow();
+  });
   app.on('window-all-closed', () => { if (process.platform !== 'darwin') app.quit(); });
 }

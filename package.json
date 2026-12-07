@@ -34,6 +34,13 @@
       "target": "nsis",
       "icon": "horizon.png"
     },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "Chamssiddine",
+        "repo": "platform-centre-de-collecte-du-lait"
+      }
+    ],
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
@@ -53,6 +60,7 @@
     "vitest": "^3.0.0"
   },
   "dependencies": {
+    "electron-updater": "^6.8.11",
     "serve": "^14.2.6"
   }
 }

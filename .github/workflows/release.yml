@@ -71,11 +71,11 @@ jobs:
         run: |
           New-Item -ItemType Directory -Force -Path "release-artifacts" | Out-Null
 
-          # 1. Build installer WITH password protection (build/installer.nsh -> 2025)
-          Write-Host "Building Horizon Lait installer WITH password..."
+          # 1. Build installer WITH password protection (build/installer.nsh -> 2025, auto-updates silently on installed PCs)
+          Write-Host "Building Horizon Lait installer WITH password + OTA metadata (latest.yml)..."
           npx electron-builder --win --publish never "--config.nsis.artifactName=Horizon Lait Setup $env:PKG_VERSION (with-password).exe"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          Get-ChildItem -Path "release" -File | Where-Object { $_.Extension -in ".exe", ".blockmap" } | Copy-Item -Destination "release-artifacts" -Force
+          Get-ChildItem -Path "release" -File | Where-Object { $_.Extension -in ".exe", ".blockmap", ".yml" } | Copy-Item -Destination "release-artifacts" -Force
 
           # 2. Build installer WITHOUT password protection
           Write-Host "Building Horizon Lait installer WITHOUT password..."
@@ -120,7 +120,7 @@ jobs:
           - **Workflow Run:** ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           "@
 
-          $assets = @(Get-ChildItem -Path "release-artifacts" -File | Where-Object { $_.Extension -in ".exe", ".blockmap" } | Select-Object -ExpandProperty FullName)
+          $assets = @(Get-ChildItem -Path "release-artifacts" -File | Where-Object { $_.Extension -in ".exe", ".blockmap", ".yml" } | Select-Object -ExpandProperty FullName)
           if ($assets.Count -eq 0) {
             Write-Error "No .exe artifacts found in release-artifacts/ directory."
             exit 1

@@ -21,6 +21,12 @@ import { renderClientsScreen } from './screens/clients.js';
 import { renderProducersScreen } from './screens/producers.js';
 import { renderCollectorsScreen } from './screens/collectors.js';
 import { renderSettingsScreen } from './screens/settings.js';
+import {
+  downloadAndPrepareUpdate,
+  initUpdater,
+  installDownloadedUpdate,
+  updaterState,
+} from './updater.js';
 import { esc, openImportExcelModal, showToast } from './ui.js';
 
 const NAV_ITEMS: Array<{ id: ScreenId; ico: IconName; label: string }> = [
@@ -102,6 +108,19 @@ function renderApp(): void {
         </div>
 
         <div class="topbar-actions">
+          ${updaterState.status === 'available' ? `
+            <button type="button" class="btn btn-primary btn-sm" id="btnHeaderUpdate" title="Télécharger la nouvelle version v${esc(updaterState.availableVersion)}">
+              ${icon('download', 14)} Mettre à jour v${esc(updaterState.availableVersion)}
+            </button>
+          ` : updaterState.status === 'downloading' || updaterState.status === 'rolling-back' ? `
+            <button type="button" class="btn btn-secondary btn-sm" id="btnHeaderUpdate" disabled>
+              ${icon('download', 14)} ${updaterState.status === 'rolling-back' ? 'Rollback' : 'Mise à jour'} ${updaterState.percent}%
+            </button>
+          ` : updaterState.status === 'downloaded' ? `
+            <button type="button" class="btn btn-success btn-sm" id="btnHeaderUpdate" title="Redémarrer pour installer v${esc(updaterState.availableVersion)}">
+              ${icon('refresh', 14)} Redémarrer (v${esc(updaterState.availableVersion)})
+            </button>
+          ` : ''}
           <button type="button" class="btn btn-ghost btn-sm" id="btnHeaderGuide" title="Guides interactifs étape par étape">
             ${icon('bookOpen', 14)} Guide
           </button>
@@ -167,6 +186,19 @@ function renderApp(): void {
     if (monthInput.value) setMonth(monthInput.value);
   };
 
+  const headerUpdateBtn = root.querySelector('#btnHeaderUpdate') as HTMLElement | null;
+  if (headerUpdateBtn) {
+    headerUpdateBtn.onclick = async () => {
+      if (updaterState.status === 'available') {
+        const res = await downloadAndPrepareUpdate();
+        if (!res.ok && res.error) showToast(res.error, 'error');
+        else showToast(`Téléchargement de la version v${updaterState.availableVersion} lancé.`, 'info');
+      } else if (updaterState.status === 'downloaded') {
+        await installDownloadedUpdate();
+      }
+    };
+  }
+
   (root.querySelector('#btnHeaderGuide') as HTMLElement).onclick = () => openGuidesMenuModal();
 
   (root.querySelector('#btnHeaderBackup') as HTMLElement).onclick = async () => {
@@ -226,6 +258,9 @@ async function boot(): Promise<void> {
   startDailyBackupScheduler((rec) => {
     showToast(`Sauvegarde quotidienne automatique effectuée (${rec.dateKey}).`, 'info');
   });
+
+  // Initialize OTA updater (checks GitHub Releases silently on Electron desktop)
+  await initUpdater(state.snapshot.settings.autoUpdateCheck !== false);
 }
 
 void boot();

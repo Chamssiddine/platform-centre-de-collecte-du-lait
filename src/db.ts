@@ -38,6 +38,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   backupRetentionDays: 14,
   backupFolder: '',
   lastAutoBackupDate: '',
+  autoUpdateCheck: true,
 };
 
 const DATA_STORE_NAMES = [
