@@ -82,7 +82,9 @@ export async function initUpdater(autoCheck = true): Promise<void> {
 
   if (autoCheck) {
     window.setTimeout(() => {
-      void checkForUpdates();
+      if (updaterState.status === 'idle') {
+        void checkForUpdates();
+      }
     }, 3500);
   }
 }
@@ -90,6 +92,7 @@ export async function initUpdater(autoCheck = true): Promise<void> {
 export async function checkForUpdates(): Promise<void> {
   const api = getApi();
   if (!api?.checkForUpdates) return;
+  if (updaterState.status === 'downloading' || updaterState.status === 'rolling-back') return;
   updaterState.status = 'checking';
   updaterState.message = 'Recherche de mises à jour...';
   notify();

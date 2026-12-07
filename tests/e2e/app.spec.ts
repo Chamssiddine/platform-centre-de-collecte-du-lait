@@ -497,6 +497,7 @@ test.describe('Horizon Lait (Standalone Milk App) — Full E2E Suite', () => {
     });
     await expect(page.locator('#btnHeaderUpdate')).toContainText('Redémarrer (v1.0.2)');
     await page.click('#btnHeaderUpdate');
+    await expect.poll(async () => page.evaluate(() => (window as any).__otaCalls.install)).toBe(1);
 
     // Navigate to Settings -> verify OTA & Rollback panel shows v1.0.1 and release history
     await page.click('[data-nav="settings"]');
@@ -508,9 +509,13 @@ test.describe('Horizon Lait (Standalone Milk App) — Full E2E Suite', () => {
     await expect(page.locator('#releasesRollbackTable')).toContainText('v1.0.1');
     await expect(page.locator('#releasesRollbackTable')).toContainText('Antérieure (Rollback)');
 
-    // Click Rollback v1.0.0 and confirm -> triggers rollbackToRelease and creates a safety backup
+    // Click Rollback v1.0.0 and confirm -> creates a safety backup in IndexedDB, then invokes rollbackToRelease
     await page.click('#releasesRollbackTable button:has-text("Rollback v1.0.0")');
     await page.click('#confirmOk');
+
+    // Wait for async safety backup + rollbackToRelease IPC call to complete
+    await expect(page.locator('#otaStatusBadge')).toContainText('Rollback');
+    await expect.poll(async () => page.evaluate(() => (window as any).__otaCalls.rollback.length)).toBe(1);
 
     const calls = await page.evaluate(() => (window as any).__otaCalls);
     expect(calls.download).toBe(1);
