@@ -1,6 +1,6 @@
 {
   "name": "platform-centre-de-collecte-du-lait",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Horizon Lait — Plateforme Moderne de Gestion de Centre de Collecte de Lait",
   "main": "electron/main.cjs",
   "type": "module",
