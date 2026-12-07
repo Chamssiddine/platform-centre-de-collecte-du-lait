@@ -1,6 +1,6 @@
 {
   "name": "platform-centre-de-collecte-du-lait",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Horizon Lait — Plateforme Moderne de Gestion de Centre de Collecte de Lait",
   "main": "electron/main.cjs",
   "type": "module",
@@ -44,7 +44,8 @@
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
-      "include": "build/installer.nsh"
+      "include": "build/installer.nsh",
+      "artifactName": "Horizon-Lait-Setup-${version}.exe"
     }
   },
   "author": "Horizon Pesage",

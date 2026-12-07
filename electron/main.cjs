@@ -16,6 +16,16 @@ try {
 const GITHUB_OWNER = 'Chamssiddine';
 const GITHUB_REPO = 'platform-centre-de-collecte-du-lait';
 
+function getCurrentAppVersion() {
+  if (!app.isPackaged) {
+    try {
+      const pkg = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'package.json'), 'utf8'));
+      if (pkg && pkg.version) return String(pkg.version);
+    } catch {}
+  }
+  return app.getVersion();
+}
+
 function compareSemver(a, b) {
   const pa = String(a || '0.0.0').replace(/^v/i, '').split('-')[0].split('.').map(Number);
   const pb = String(b || '0.0.0').replace(/^v/i, '').split('-')[0].split('.').map(Number);
@@ -32,7 +42,7 @@ function httpsGetJson(url) {
       url,
       {
         headers: {
-          'User-Agent': `Horizon-Lait/${app.getVersion()}`,
+          'User-Agent': `Horizon-Lait/${getCurrentAppVersion()}`,
           Accept: 'application/vnd.github+json',
         },
         timeout: 15000,
@@ -70,7 +80,7 @@ function downloadFileWithProgress(url, destPath, onProgress, redirects = 0) {
     }
     const req = https.get(
       url,
-      { headers: { 'User-Agent': `Horizon-Lait/${app.getVersion()}` }, timeout: 60000 },
+      { headers: { 'User-Agent': `Horizon-Lait/${getCurrentAppVersion()}` }, timeout: 60000 },
       (res) => {
         if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
           res.resume();
@@ -108,7 +118,7 @@ async function fetchGitHubReleases() {
   const raw = await httpsGetJson(
     `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/releases?per_page=12`
   );
-  const current = app.getVersion();
+  const current = getCurrentAppVersion();
   const list = Array.isArray(raw) ? raw : [];
   return list
     .filter((r) => !r.draft)
@@ -116,7 +126,7 @@ async function fetchGitHubReleases() {
       const version = String(r.tag_name || r.name || '').replace(/^v/i, '').trim();
       const assets = Array.isArray(r.assets) ? r.assets : [];
       const exeAsset =
-        assets.find((a) => /\.exe$/i.test(a.name) && /with-password/i.test(a.name)) ||
+        assets.find((a) => /\.exe$/i.test(a.name) && !/no-password/i.test(a.name)) ||
         assets.find((a) => /\.exe$/i.test(a.name));
       const cmp = compareSemver(version, current);
       return {
@@ -143,22 +153,32 @@ if (!gotLock) {
   function emitUpdateStatus(payload) {
     if (mainWindow && !mainWindow.isDestroyed()) {
       mainWindow.webContents.send('update-status', {
-        currentVersion: app.getVersion(),
+        currentVersion: getCurrentAppVersion(),
         ...payload,
       });
     }
   }
+
+  let autoUpdaterHasUpdate = false;
 
   function setupAutoUpdater() {
     if (!autoUpdater) return;
     autoUpdater.autoDownload = false;
     autoUpdater.autoInstallOnAppQuit = true;
     autoUpdater.allowDowngrade = true;
+    try {
+      autoUpdater.setFeedURL({
+        provider: 'github',
+        owner: GITHUB_OWNER,
+        repo: GITHUB_REPO,
+      });
+    } catch { /* fallback to app-update.yml if present */ }
 
     autoUpdater.on('checking-for-update', () => {
       emitUpdateStatus({ status: 'checking', message: 'Recherche de mises à jour...' });
     });
     autoUpdater.on('update-available', (info) => {
+      autoUpdaterHasUpdate = true;
       emitUpdateStatus({
         status: 'available',
         availableVersion: info.version,
@@ -167,9 +187,10 @@ if (!gotLock) {
       });
     });
     autoUpdater.on('update-not-available', () => {
+      autoUpdaterHasUpdate = false;
       emitUpdateStatus({
         status: 'not-available',
-        message: `Vous utilisez déjà la dernière version (v${app.getVersion()}).`,
+        message: `Vous utilisez déjà la dernière version (v${getCurrentAppVersion()}).`,
       });
     });
     autoUpdater.on('download-progress', (prog) => {
@@ -188,6 +209,7 @@ if (!gotLock) {
       });
     });
     autoUpdater.on('error', (err) => {
+      autoUpdaterHasUpdate = false;
       emitUpdateStatus({
         status: 'error',
         message: `Vérification impossible : ${err && err.message ? err.message : 'Hors-ligne'}`,
@@ -224,19 +246,38 @@ if (!gotLock) {
       if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.reloadIgnoringCache();
     });
 
-    ipcMain.handle('get-app-version', () => app.getVersion());
+    ipcMain.handle('get-app-version', () => getCurrentAppVersion());
 
     ipcMain.handle('check-for-updates', async () => {
+      autoUpdaterHasUpdate = false;
       if (autoUpdater && app.isPackaged) {
         try {
           const res = await autoUpdater.checkForUpdates();
-          return { ok: true, version: res?.updateInfo?.version || app.getVersion() };
-        } catch (err) {
-          emitUpdateStatus({ status: 'error', message: `Hors-ligne ou erreur : ${err?.message || err}` });
-          return { ok: false, error: String(err?.message || err) };
+          const remoteVer = res?.updateInfo?.version || '';
+          if (remoteVer && compareSemver(remoteVer, getCurrentAppVersion()) > 0) {
+            autoUpdaterHasUpdate = true;
+            // Also fetch direct GitHub release URL as fallback in case blockmap/latest.yml download fails
+            try {
+              const releases = await fetchGitHubReleases();
+              const match = releases.find((r) => r.version === remoteVer) || releases.find((r) => r.relation === 'newer');
+              if (match) {
+                emitUpdateStatus({
+                  status: 'available',
+                  availableVersion: match.version,
+                  releaseDate: match.publishedAt,
+                  downloadUrl: match.downloadUrl,
+                  filename: match.filename,
+                  message: `Nouvelle version v${match.version} disponible.`,
+                });
+              }
+            } catch { /* autoUpdater event already emitted */ }
+            return { ok: true, version: remoteVer };
+          }
+        } catch {
+          // Fall through to GitHub Releases API check below
         }
       }
-      // Fallback when running unpackaged (dev) — query GitHub Releases directly so UI still works
+      // Always verify via GitHub Releases API (works in dev AND as guaranteed fallback on packaged installs)
       emitUpdateStatus({ status: 'checking', message: 'Recherche sur GitHub Releases...' });
       try {
         const releases = await fetchGitHubReleases();
@@ -253,7 +294,7 @@ if (!gotLock) {
         } else {
           emitUpdateStatus({
             status: 'not-available',
-            message: `Application à jour (v${app.getVersion()}).`,
+            message: `Application à jour (v${getCurrentAppVersion()}).`,
           });
         }
         return { ok: true, releases };
@@ -264,11 +305,15 @@ if (!gotLock) {
     });
 
     ipcMain.handle('download-update', async () => {
-      if (autoUpdater && app.isPackaged) {
-        await autoUpdater.downloadUpdate();
-        return { ok: true };
+      if (autoUpdater && app.isPackaged && autoUpdaterHasUpdate) {
+        try {
+          await autoUpdater.downloadUpdate();
+          return { ok: true };
+        } catch (err) {
+          return { ok: false, error: String(err?.message || err) };
+        }
       }
-      return { ok: false, error: 'Téléchargement OTA disponible uniquement dans l’application Windows installée.' };
+      return { ok: false, error: 'Bascule vers le téléchargement direct de l’installateur...' };
     });
 
     ipcMain.handle('install-update-now', () => {
@@ -282,9 +327,9 @@ if (!gotLock) {
     ipcMain.handle('list-releases', async () => {
       try {
         const releases = await fetchGitHubReleases();
-        return { ok: true, currentVersion: app.getVersion(), releases };
+        return { ok: true, currentVersion: getCurrentAppVersion(), releases };
       } catch (err) {
-        return { ok: false, currentVersion: app.getVersion(), releases: [], error: String(err?.message || err) };
+        return { ok: false, currentVersion: getCurrentAppVersion(), releases: [], error: String(err?.message || err) };
       }
     });
 

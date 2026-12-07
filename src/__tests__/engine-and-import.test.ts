@@ -346,4 +346,27 @@ describe('collecte-lait engine — rollover, payments & analytics', () => {
     expect(emargAr).toContain('فوزي بن احمد');
     expect(emargAr).toContain('مدفوع ✓');
   });
+
+  it('computes Factory Owner Executive Analytics (combined net profit, margin/L, daily projection, lab quality, top 5 producers)', async () => {
+    await db.setDemoMode(false);
+    await seedDemoData('2026-12');
+    const snap = await db.loadSnapshot();
+    const an = computeMonthlyAnalytics('2026-12', snap);
+
+    expect(an.ownerMetrics.activeDays).toBeGreaterThan(0);
+    expect(an.ownerMetrics.avgDailyLiters).toBeGreaterThan(0);
+    expect(an.ownerMetrics.projectedMonthLiters).toBeGreaterThanOrEqual(an.totalLiters);
+    expect(an.ownerMetrics.combinedNetProfit).toBeCloseTo(
+      an.milkGrossMargin + an.feedProfit - an.ownerMetrics.rejectedCostTnd,
+      3
+    );
+    expect(an.ownerMetrics.bonsWithLabCount).toBeGreaterThan(0);
+    expect(an.ownerMetrics.avgFactoryDensity).toBeGreaterThan(1);
+    expect(an.topProducers.length).toBeGreaterThan(0);
+    expect(an.topProducers.length).toBeLessThanOrEqual(5);
+    // Top producers are sorted descending by liters
+    for (let i = 1; i < an.topProducers.length; i++) {
+      expect(an.topProducers[i - 1].liters).toBeGreaterThanOrEqual(an.topProducers[i].liters);
+    }
+  });
 });

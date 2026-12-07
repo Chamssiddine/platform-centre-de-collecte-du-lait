@@ -262,6 +262,101 @@ export function renderAnalyticsScreen(container: HTMLElement): void {
         </div>
       </div>
 
+      <!-- Owner Executive Insights: Profitability, Lab Quality & Volume Forecast + Top 5 Producers -->
+      <div class="dashboard-2col">
+        <div class="card" id="ownerProfitCard">
+          <div class="card-head">
+            <div>
+              <h3>${icon('chart', 15)} Rentabilité Direction & Qualité Usine</h3>
+              <span class="card-sub">Marge nette combinée (Lait + Aliments − Rejets), cadence quotidienne et labo usine</span>
+            </div>
+            <span class="badge ${a.ownerMetrics.combinedNetProfit >= 0 ? 'badge-emerald' : 'badge-rose'}" id="ownerNetProfitBadge">
+              ${a.ownerMetrics.combinedNetProfit >= 0 ? '+' : ''}${fmtTnd(a.ownerMetrics.combinedNetProfit)} TND
+            </span>
+          </div>
+          <div class="kpi-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:0">
+            <div class="kpi-card" style="padding:12px">
+              <div class="kpi-label">Profit Net Combiné</div>
+              <div class="kpi-value ${a.ownerMetrics.combinedNetProfit >= 0 ? 'text-emerald' : 'text-rose'}" style="font-size:20px" id="kpiOwnerNetProfit">
+                ${a.ownerMetrics.combinedNetProfit >= 0 ? '+' : ''}${fmtTnd(a.ownerMetrics.combinedNetProfit)} TND
+              </div>
+              <div class="kpi-foot">
+                Marge / L : <strong>${a.ownerMetrics.netMarginPerLiter >= 0 ? '+' : ''}${fmtTnd(a.ownerMetrics.netMarginPerLiter)} TND/L</strong>
+              </div>
+            </div>
+
+            <div class="kpi-card" style="padding:12px">
+              <div class="kpi-label">Cadence & Projection Mois</div>
+              <div class="kpi-value" style="font-size:20px" id="kpiOwnerDailyAvg">${fmtL(a.ownerMetrics.avgDailyLiters)} L/j</div>
+              <div class="kpi-foot">
+                Projection (${a.dailySeries.length}j) : <strong>${fmtL(a.ownerMetrics.projectedMonthLiters)} L</strong> (${a.ownerMetrics.activeDays}j actifs)
+              </div>
+            </div>
+
+            <div class="kpi-card" style="padding:12px">
+              <div class="kpi-label">${icon('flask', 13)} Qualité Labo Usines</div>
+              <div class="kpi-value" style="font-size:18px" id="kpiOwnerLabRate">
+                ${a.ownerMetrics.labPassRatePct !== undefined ? `${a.ownerMetrics.labPassRatePct}% conforme` : '—'}
+              </div>
+              <div class="kpi-foot">
+                ${a.ownerMetrics.avgFactoryDensity !== undefined ? `DS <strong>${a.ownerMetrics.avgFactoryDensity.toFixed(4)}</strong>` : 'DS —'} ·
+                ${a.ownerMetrics.avgFactoryFat !== undefined ? `MG <strong>${a.ownerMetrics.avgFactoryFat}</strong>` : 'MG —'} ·
+                ${a.ownerMetrics.avgFactoryWater !== undefined ? `H2O <strong>${a.ownerMetrics.avgFactoryWater}%</strong>` : 'H2O —'}
+              </div>
+            </div>
+
+            <div class="kpi-card" style="padding:12px">
+              <div class="kpi-label">Pertes Rejets & Trésorerie</div>
+              <div class="kpi-value ${a.ownerMetrics.rejectedCostTnd > 0 ? 'text-rose' : 'text-emerald'}" style="font-size:18px" id="kpiOwnerRejectLoss">
+                ${a.ownerMetrics.rejectedCostTnd > 0 ? `-${fmtTnd(a.ownerMetrics.rejectedCostTnd)} TND` : '0.000 TND'}
+              </div>
+              <div class="kpi-foot">
+                Rejets : <strong>${a.ownerMetrics.rejectionRatePct}%</strong> · Flux net : <strong>${a.ownerMetrics.realizedCashFlow >= 0 ? '+' : ''}${fmtTnd(a.ownerMetrics.realizedCashFlow)} TND</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" id="topProducersCard">
+          <div class="card-head">
+            <div>
+              <h3>${icon('users', 15)} Top 5 Producteurs du Mois</h3>
+              <span class="card-sub">Principaux fournisseurs de volume et part de collecte du centre</span>
+            </div>
+            <span class="badge badge-teal">${a.topProducers.reduce((s, p) => s + p.sharePct, 0).toFixed(1)}% du volume</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table compact">
+              <thead>
+                <tr>
+                  <th>Producteur</th>
+                  <th>Collecteur</th>
+                  <th class="num">Volume</th>
+                  <th class="num">Part</th>
+                  <th class="num">Montant</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${a.topProducers.length === 0 ? `
+                  <tr><td colspan="5" class="empty-cell">Aucune livraison enregistrée sur ce mois.</td></tr>
+                ` : a.topProducers.map((tp, idx) => `
+                  <tr>
+                    <td>
+                      <span class="badge badge-slate" style="margin-right:4px">#${idx + 1}</span>
+                      <a href="#" class="link-strong" data-open-prod="${tp.producer.id}">${esc(tp.producer.name)}</a>
+                    </td>
+                    <td class="muted">${esc(tp.collectorName)}</td>
+                    <td class="num"><strong>${fmtL(tp.liters)} L</strong></td>
+                    <td class="num"><span class="badge badge-teal">${tp.sharePct}%</span></td>
+                    <td class="num">${fmtTnd(tp.milkAmount)}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
       <!-- Collector Reconciliation Table + Top Debtors (compact columns — zero horizontal cut-off) -->
       <div class="dashboard-2col">
         <div class="card">

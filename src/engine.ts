@@ -478,6 +478,59 @@ export function computeMonthlyAnalytics(
     .sort((a, b) => Math.max(b.credit, b.effectiveDebt) - Math.max(a.credit, a.effectiveDebt))
     .slice(0, 12);
 
+  // Top 5 producers by milk volume & share of center collection
+  const collectorNameById = new Map(collectors.map(c => [c.id!, c.name]));
+  const topProducers = statements
+    .filter(st => st.liters > 0)
+    .sort((a, b) => b.liters - a.liters)
+    .slice(0, 5)
+    .map(st => ({
+      producer: st.producer,
+      collectorName: st.producer.collectorId != null ? (collectorNameById.get(st.producer.collectorId) || '—') : '—',
+      liters: st.liters,
+      matinLiters: st.matinLiters,
+      soirLiters: st.soirLiters,
+      sharePct: totalLiters > 0 ? round2((st.liters / totalLiters) * 100) : 0,
+      milkAmount: st.milkAmount,
+    }));
+
+  // Factory / Center Owner Executive Metrics
+  const rejectedCostTnd = round3(rejectedSoldLiters * settings.pricePerLiter);
+  const combinedNetProfit = round3(milkGrossMargin + feedProfit - rejectedCostTnd);
+  const marginBaseLiters = soldLiters > 0 ? soldLiters : totalLiters;
+  const netMarginPerLiter = marginBaseLiters > 0 ? round3(combinedNetProfit / marginBaseLiters) : 0;
+  const activeDays = dailySeries.filter(d => d.totalLiters > 0).length;
+  const avgDailyLiters = activeDays > 0 ? round2(totalLiters / activeDays) : 0;
+  const projectedMonthLiters = round2(avgDailyLiters * totalDays);
+  const totalShippedLiters = soldLiters + rejectedSoldLiters;
+  const rejectionRatePct = totalShippedLiters > 0 ? round2((rejectedSoldLiters / totalShippedLiters) * 100) : 0;
+  const realizedCashFlow = round3(clientPaymentsMonth + totalPayments - totalRestePaid - totalAvance);
+
+  const allDens = monthSales.map(s => s.density).filter((v): v is number => v !== undefined && v > 0);
+  const allFat = monthSales.map(s => s.fatPercent).filter((v): v is number => v !== undefined && v > 0);
+  const allWater = monthSales.map(s => s.waterPercent).filter((v): v is number => v !== undefined && v >= 0);
+  const bonsWithLab = monthSales.filter(
+    s => s.densityStatus !== undefined || s.fatStatus !== undefined || s.waterStatus !== undefined
+  );
+  const bonsPassed = bonsWithLab.filter(
+    s => s.densityStatus !== 'F' && s.fatStatus !== 'F' && s.waterStatus !== 'F'
+  );
+  const ownerMetrics = {
+    rejectedCostTnd,
+    combinedNetProfit,
+    netMarginPerLiter,
+    activeDays,
+    avgDailyLiters,
+    projectedMonthLiters,
+    rejectionRatePct,
+    realizedCashFlow,
+    avgFactoryDensity: allDens.length ? round3(allDens.reduce((a, b) => a + b, 0) / allDens.length) : undefined,
+    avgFactoryFat: allFat.length ? round2(allFat.reduce((a, b) => a + b, 0) / allFat.length) : undefined,
+    avgFactoryWater: allWater.length ? round2(allWater.reduce((a, b) => a + b, 0) / allWater.length) : undefined,
+    labPassRatePct: bonsWithLab.length ? round2((bonsPassed.length / bonsWithLab.length) * 100) : undefined,
+    bonsWithLabCount: bonsWithLab.length,
+  };
+
   // Actionable business alerts
   const alerts: BusinessAlert[] = [];
   for (const cs of collectorStats) {
@@ -563,6 +616,8 @@ export function computeMonthlyAnalytics(
     collectorStats,
     clientStats,
     topDebtors,
+    topProducers,
+    ownerMetrics,
     alerts,
   };
 }

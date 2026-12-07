@@ -14,8 +14,12 @@ test.describe('Horizon Lait (Standalone Milk App) — Full E2E Suite', () => {
     await expect(page.locator('#kpiSoldLiters')).toContainText('2750 L');
     await expect(page.locator('#kpiCreditNext')).toContainText('TND');
 
-    // Verify daily SVG chart & business alerts rendered
+    // Verify daily SVG chart, Owner Executive Analytics & business alerts rendered
     await expect(page.locator('.analytics-svg rect')).not.toHaveCount(0);
+    await expect(page.locator('#ownerProfitCard')).toBeVisible();
+    await expect(page.locator('#kpiOwnerNetProfit')).toContainText('TND');
+    await expect(page.locator('#kpiOwnerDailyAvg')).toContainText('L/j');
+    await expect(page.locator('#topProducersCard tbody tr')).toHaveCount(5);
     await expect(page.locator('#analyticsAlertsList')).toContainText('Kaled');
     await expect(page.locator('#analyticsAlertsList')).toContainText('inactif');
 

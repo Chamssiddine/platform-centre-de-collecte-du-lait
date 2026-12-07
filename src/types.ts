@@ -322,6 +322,41 @@ export interface BusinessAlert {
   targetId?: number;
 }
 
+export interface TopProducerShare {
+  producer: Producer;
+  collectorName: string;
+  liters: number;
+  matinLiters: number;
+  soirLiters: number;
+  sharePct: number;
+  milkAmount: number;
+}
+
+export interface OwnerAnalytics {
+  /** Direct purchase cost lost on factory-rejected liters */
+  rejectedCostTnd: number;
+  /** Milk gross margin + Feed profit - Rejected milk loss */
+  combinedNetProfit: number;
+  /** Combined net profit divided by sold (or collected) liters (TND/L) */
+  netMarginPerLiter: number;
+  /** Number of collection days with > 0 L */
+  activeDays: number;
+  /** Average liters collected per active day */
+  avgDailyLiters: number;
+  /** Projected end-of-month collection volume based on current daily run-rate */
+  projectedMonthLiters: number;
+  /** Rejection percentage out of total shipped factory liters */
+  rejectionRatePct: number;
+  /** Realized monthly cashflow (Client inflows + Debt collections - Producer payouts - Advances) */
+  realizedCashFlow: number;
+  /** Lab quality averages across factory delivery slips */
+  avgFactoryDensity?: number;
+  avgFactoryFat?: number;
+  avgFactoryWater?: number;
+  labPassRatePct?: number;
+  bonsWithLabCount: number;
+}
+
 export interface MonthlyAnalytics {
   month: string;
   totalLiters: number;
@@ -360,6 +395,8 @@ export interface MonthlyAnalytics {
   collectorStats: CollectorMonthStats[];
   clientStats: ClientMonthStats[];
   topDebtors: ProducerMonthStatement[];
+  topProducers: TopProducerShare[];
+  ownerMetrics: OwnerAnalytics;
   alerts: BusinessAlert[];
 }
 

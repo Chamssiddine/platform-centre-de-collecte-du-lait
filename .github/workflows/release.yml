@@ -71,13 +71,26 @@ jobs:
         run: |
           New-Item -ItemType Directory -Force -Path "release-artifacts" | Out-Null
 
-          # 1. Build installer WITH password protection (build/installer.nsh -> 2025, auto-updates silently on installed PCs)
+          # 1. Build primary installer WITH password protection (build/installer.nsh -> 2025, auto-updates silently on installed PCs)
+          #    URL-safe filename ensures GitHub Release asset name matches latest.yml 1-to-1 for electron-updater!
           Write-Host "Building Horizon Lait installer WITH password + OTA metadata (latest.yml)..."
-          npx electron-builder --win --publish never "--config.nsis.artifactName=Horizon Lait Setup $env:PKG_VERSION (with-password).exe"
+          $primaryExe = "Horizon-Lait-Setup-$env:PKG_VERSION.exe"
+          npx electron-builder --win --publish never "--config.nsis.artifactName=$primaryExe"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          Get-ChildItem -Path "release" -File | Where-Object { $_.Extension -in ".exe", ".blockmap", ".yml" } | Copy-Item -Destination "release-artifacts" -Force
+          Get-ChildItem -Path "release" -File | Where-Object { $_.Extension -in ".exe", ".blockmap" -or $_.Name -eq "latest.yml" } | Copy-Item -Destination "release-artifacts" -Force
 
-          # 2. Build installer WITHOUT password protection
+          # Verify latest.yml points to the exact uploaded .exe filename (rewrite if electron-builder normalized name)
+          $latestYml = Join-Path "release-artifacts" "latest.yml"
+          if (Test-Path $latestYml) {
+            $ymlContent = Get-Content -Raw $latestYml
+            $ymlContent = $ymlContent -replace '(url:\s*).*\.exe', "`$1$primaryExe"
+            $ymlContent = $ymlContent -replace '(path:\s*).*\.exe', "`$1$primaryExe"
+            Set-Content -Path $latestYml -Value $ymlContent -NoNewline
+            Write-Host "Verified latest.yml:"
+            Get-Content $latestYml
+          }
+
+          # 2. Build secondary installer WITHOUT password protection
           Write-Host "Building Horizon Lait installer WITHOUT password..."
           $backupNsh = Join-Path $env:TEMP "installer.nsh.bak"
           if (Test-Path "build/installer.nsh") {
@@ -88,7 +101,8 @@ jobs:
             Remove-Item -Recurse -Force "release"
           }
           try {
-            npx electron-builder --win --publish never "--config.nsis.artifactName=Horizon Lait Setup $env:PKG_VERSION (no-password).exe"
+            $noPassExe = "Horizon-Lait-Setup-$env:PKG_VERSION-no-password.exe"
+            npx electron-builder --win --publish never "--config.nsis.artifactName=$noPassExe"
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
             Get-ChildItem -Path "release" -File | Where-Object { $_.Extension -in ".exe", ".blockmap" } | Copy-Item -Destination "release-artifacts" -Force
           } finally {
@@ -111,8 +125,8 @@ jobs:
           Automated Windows Desktop release for **Horizon Lait v$env:PKG_VERSION** (Centre de Collecte de Lait).
 
           Includes both Windows installers:
-          - **With password installer** (``Horizon Lait Setup $env:PKG_VERSION (with-password).exe`` — requires installation password)
-          - **Without password installer** (``Horizon Lait Setup $env:PKG_VERSION (no-password).exe`` — standard installer)
+          - **With password installer (OTA default)** (``Horizon-Lait-Setup-$env:PKG_VERSION.exe`` — requires password on first install, updates silently thereafter)
+          - **Without password installer** (``Horizon-Lait-Setup-$env:PKG_VERSION-no-password.exe`` — standard installer)
 
           - **Version:** ``v$env:PKG_VERSION``
           - **Commit:** ``$shortSha`` (${{ github.ref_name }})
