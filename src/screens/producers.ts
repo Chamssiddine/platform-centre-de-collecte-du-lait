@@ -57,7 +57,7 @@ function renderProducerDirectory(container: HTMLElement): void {
       <div class="screen-head">
         <div>
           <h1 class="screen-title">Producteurs</h1>
-          <p class="screen-sub">${filtered.length} producteur(s) affichés · Cliquez sur un nom pour ouvrir son profil complet & historique 6 mois</p>
+          <p class="screen-sub">${filtered.length} producteur(s) affichés · Cliquez sur un nom pour ouvrir son profil complet &amp; historique complet</p>
         </div>
         <button type="button" class="btn btn-primary" id="btnNewProducerDir">${icon('plus', 15)} Nouveau Producteur</button>
       </div>
@@ -187,7 +187,7 @@ function renderProducerProfile(container: HTMLElement, producerId: number): void
   const currentSt = computeProducerMonthStatement(prod, month, snapshot.deliveries, snapshot.txs, snapshot.settings, payouts);
   const nextMonth = shiftMonth(month, 1);
   const nextSt = computeProducerMonthStatement(prod, nextMonth, snapshot.deliveries, snapshot.txs, snapshot.settings, payouts);
-  const timeline = computeProducerProfileTimeline(prod, month, 6, snapshot.deliveries, snapshot.txs, snapshot.settings, payouts);
+  const timeline = computeProducerProfileTimeline(prod, month, null, snapshot.deliveries, snapshot.txs, snapshot.settings, payouts);
 
   // Activity ledger for selected month
   type LedgerRow = { date: string; time: string; badge: string; badgeCls: string; desc: string; qty: string; amount: string; kind: 'delivery' | 'tx'; id: number };
@@ -311,12 +311,12 @@ function renderProducerProfile(container: HTMLElement, producerId: number): void
         </div>
       </div>
 
-      <!-- 6-Month Financial Rollover Timeline -->
+      <!-- Complete Financial Rollover Timeline -->
       <div class="card" style="margin-top:16px">
         <div class="card-head">
           <div>
-            <h3>${icon('calendar', 15)} Historique Financier (6 Mois) — Transfert Automatique Crédit → Dette</h3>
-            <span class="card-sub">Chaque Crédit impayé en fin de mois devient automatiquement la Dette du mois suivant</span>
+            <h3>${icon('calendar', 15)} Historique Financier Complet (${timeline.length} mois) — Transfert Automatique Crédit → Dette</h3>
+            <span class="card-sub">Tout l’historique est conservé sans suppression · Chaque Crédit impayé en fin de mois devient automatiquement la Dette du mois suivant</span>
           </div>
         </div>
         <div class="table-wrap">

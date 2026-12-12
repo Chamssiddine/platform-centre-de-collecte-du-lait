@@ -1,0 +1,23 @@
+Gérer un centre de collecte de lait, c'est suivre chaque jour des dizaines de producteurs et plusieurs collecteurs, calculer les dettes et les crédits de chacun, et les reporter correctement d'un mois à l'autre. Sans une vue claire des chiffres, les erreurs coûtent cher. Ce logiciel gère vos producteurs et collecteurs, reporte automatiquement les dettes au mois suivant, et vous donne des analyses claires, même hors-ligne.
+
+L'application regroupe tout au même endroit : tableau analytique, saisie de la collecte, historique, rapport mensuel et paie, quai et débitmètre, clients usines, producteurs et collecteurs. Elle exporte en PDF arabe ou français et en Excel, et sauvegarde vos données chaque jour.
+
+Le tableau analytique donne une vue complète du mois : lait collecté matin et soir, débitmètre comparé au déclaré, lait vendu aux usines avec la marge, aliments 5N et 7N, reste à payer et crédits reportés au mois suivant. Les alertes signalent les écarts de débitmètre, les producteurs inactifs avec dette et les contrôles qualité non conformes. On peut filtrer par collecteur.
+
+La saisie se fait par tranches de trois jours, comme sur vos feuilles. On choisit la tranche, on tape les litres du matin et du soir, et le total se calcule tout seul. La sauvegarde est automatique. On peut aussi saisir jour par jour, voir le bilan du mois, et l'imprimer en PDF arabe ou français.
+
+L'historique réunit toutes les opérations : collecte, quai, aliments, avances, paiements et ventes. Des raccourcis comme Aujourd'hui, Ce Matin ou Ce Soir, et des filtres par type ou par collecteur, permettent de retrouver une opération en quelques secondes, puis de l'exporter en PDF, Excel ou CSV.
+
+Le rapport mensuel reprend le style de votre bilan Excel : code en bleu, dette en jaune, crédit en rouge, en arabe ou en français. Dans l'onglet Paie et Émargement, on enregistre les paiements : à payer, partiel ou payé. Puis on imprime la feuille d'émargement avec la colonne signature.
+
+Au quai, le débitmètre mesure le lait réellement livré par chaque collecteur. Ici, avec le simulateur de pompe, on saisit le volume mesuré et le volume déclaré : l'écart s'affiche immédiatement.
+
+Pour chaque usine cliente, comme Délice, Vitalait ou la Centrale Laitière, on suit les quantités acceptées et rejetées, les contrôles labo DS, MG et H2O, et les montants à encaisser. Le bon de réception officiel s'imprime en un clic.
+
+Chaque producteur a son profil complet, avec tout son historique conservé sans aucune suppression. Le crédit d'un mois passe automatiquement en dette le mois suivant, et un paiement se fait en un clic. Côté collecteur, on imprime la feuille de route de trois jours.
+
+Dans les paramètres, on règle les tarifs du centre. On peut sauvegarder en un clic ou programmer une sauvegarde quotidienne, importer directement un classeur Excel, et tester l'application en mode démo, sans toucher aux vraies données. Des guides interactifs accompagnent chaque étape.
+
+Une collecte maîtrisée, des comptes clairs, et des documents prêts à imprimer, même sans internet.
+
+Contactez Horizon Pesage pour une démonstration.

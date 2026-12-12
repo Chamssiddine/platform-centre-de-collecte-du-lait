@@ -266,20 +266,55 @@ export function computeProducerMonthStatement(
   };
 }
 
-/** Multi-month statement history for a Producer Profile (newest first). */
+/**
+ * Multi-month statement history for a Producer Profile (newest first).
+ * Pass `monthsBack = null` to return the complete history (all months from the
+ * producer's earliest recorded activity up to the latest, never truncating older data).
+ */
 export function computeProducerProfileTimeline(
   producer: Producer,
   anchorMonth: string,
-  monthsBack: number,
+  monthsBack: number | null,
   allDeliveries: Delivery[],
   allTxs: AccountTx[],
   settings: AppSettings,
   allPayouts: ProducerPayout[] = []
 ): ProducerMonthStatement[] {
   const result: ProducerMonthStatement[] = [];
-  for (let i = 0; i < monthsBack; i++) {
-    const m = shiftMonth(anchorMonth, -i);
-    result.push(computeProducerMonthStatement(producer, m, allDeliveries, allTxs, settings, allPayouts));
+  if (monthsBack !== null && monthsBack > 0) {
+    for (let i = 0; i < monthsBack; i++) {
+      const m = shiftMonth(anchorMonth, -i);
+      result.push(computeProducerMonthStatement(producer, m, allDeliveries, allTxs, settings, allPayouts));
+    }
+    return result;
+  }
+
+  // Full history mode: include every month from earliest recorded activity to latest (minimum 6 months context)
+  const pid = producer.id;
+  let earliest = shiftMonth(anchorMonth, -5);
+  let latest = anchorMonth;
+
+  const consider = (m: string | undefined) => {
+    if (!m || m.length < 7) return;
+    const ym = m.slice(0, 7);
+    if (ym < earliest) earliest = ym;
+    if (ym > latest) latest = ym;
+  };
+
+  for (const d of allDeliveries) {
+    if (d.producerId === pid) consider(d.date);
+  }
+  for (const t of allTxs) {
+    if (t.producerId === pid) consider(t.date);
+  }
+  for (const p of allPayouts) {
+    if (p.producerId === pid) consider(p.month);
+  }
+
+  let cur = latest;
+  while (cur >= earliest) {
+    result.push(computeProducerMonthStatement(producer, cur, allDeliveries, allTxs, settings, allPayouts));
+    cur = shiftMonth(cur, -1);
   }
   return result;
 }

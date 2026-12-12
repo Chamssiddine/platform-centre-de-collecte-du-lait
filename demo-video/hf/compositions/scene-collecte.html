@@ -1,0 +1,111 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #0c241f;
+      overflow: hidden;
+      font-family: 'Inter', sans-serif;
+    }
+    .cam-wrap {
+      position: absolute;
+      left: 0; top: 0;
+      width: 1920px; height: 1080px;
+      will-change: transform;
+    }
+    .cam-wrap video {
+      position: absolute;
+      left: 0; top: 0;
+      width: 1920px; height: 1080px;
+      object-fit: cover;
+      display: block;
+    }
+    .hl-svg {
+      position: absolute;
+      left: 0; top: 0;
+      width: 1920px; height: 1080px;
+      pointer-events: none;
+    }
+    .scene-badge {
+      position: absolute;
+      top: 22px;
+      right: 26px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: rgba(12, 36, 31, 0.92);
+      border: 1.5px solid rgba(52, 211, 153, 0.55);
+      color: #ffffff;
+      font-family: 'Outfit', 'Inter', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      direction: ltr;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+      z-index: 20;
+    }
+    .benefits-bar {
+      position: absolute;
+      top: 18px;
+      left: 36px;
+      right: 36px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: nowrap;
+      gap: 12px;
+      direction: ltr;
+      z-index: 20;
+      pointer-events: none;
+    }
+    .benefit-pill {
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+      gap: 8px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(12, 36, 31, 0.92);
+      border: 1.5px solid rgba(52, 211, 153, 0.55);
+      color: #ffffff;
+      font-size: 28px;
+      font-weight: 600;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+    }
+    .bp-check {
+      color: #34d399;
+      font-weight: 800;
+    }
+  </style>
+  <div id="root" data-composition-id="scene-collecte" data-width="1920" data-height="1080">
+    <div id="scene-collecte-cam" class="cam-wrap" data-layout-allow-overflow>
+      <video id="scene-collecte-vid" class="clip" src="assets/clips/03-collecte.mp4" muted playsinline data-start="0" data-duration="19.248" data-track-index="0"></video>
+      <svg class="hl-svg" viewBox="0 0 1920 1080" data-layout-ignore>
+        <g id="scene-collecte-ev-0" opacity="0"><circle cx="676" cy="165" r="27" fill="rgba(16,185,129,0.14)" stroke="#0d7a66" stroke-width="5"/><circle cx="676" cy="165" r="39" fill="none" stroke="#10b981" stroke-width="3" stroke-dasharray="10 8"/></g><g id="scene-collecte-ev-1" opacity="0"><circle cx="602" cy="333" r="46" fill="rgba(16,185,129,0.14)" stroke="#0d7a66" stroke-width="5"/><circle cx="602" cy="333" r="58" fill="none" stroke="#10b981" stroke-width="3" stroke-dasharray="10 8"/></g><g id="scene-collecte-ev-2" opacity="0"><circle cx="784" cy="333" r="46" fill="rgba(16,185,129,0.14)" stroke="#0d7a66" stroke-width="5"/><circle cx="784" cy="333" r="58" fill="none" stroke="#10b981" stroke-width="3" stroke-dasharray="10 8"/></g><g id="scene-collecte-ev-3" opacity="0"><rect x="1594" y="300" width="118" height="65" rx="16" fill="rgba(245,158,11,0.09)" stroke="#f59e0b" stroke-width="5"/></g><g id="scene-collecte-ev-4" opacity="0"><circle cx="1421" cy="122" r="38" fill="rgba(16,185,129,0.14)" stroke="#0d7a66" stroke-width="5"/><circle cx="1421" cy="122" r="50" fill="none" stroke="#10b981" stroke-width="3" stroke-dasharray="10 8"/></g><g id="scene-collecte-ev-5" opacity="0"><circle cx="1519" cy="122" r="42" fill="rgba(16,185,129,0.14)" stroke="#0d7a66" stroke-width="5"/><circle cx="1519" cy="122" r="54" fill="none" stroke="#10b981" stroke-width="3" stroke-dasharray="10 8"/></g><g id="scene-collecte-ev-6" opacity="0"><circle cx="1758" cy="122" r="46" fill="rgba(16,185,129,0.14)" stroke="#0d7a66" stroke-width="5"/><circle cx="1758" cy="122" r="58" fill="none" stroke="#10b981" stroke-width="3" stroke-dasharray="10 8"/></g><g id="scene-collecte-ev-7" opacity="0"><circle cx="1207" cy="135" r="31" fill="rgba(16,185,129,0.14)" stroke="#0d7a66" stroke-width="5"/><circle cx="1207" cy="135" r="43" fill="none" stroke="#10b981" stroke-width="3" stroke-dasharray="10 8"/></g>
+      </svg>
+    </div>
+    <div class="scene-badge" id="scene-collecte-badge">02 · Saisie Collecte</div>
+    
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+        tl.set("#scene-collecte-cam", { x: 0, y: 0, scale: 1, transformOrigin: "0px 0px" }, 0);
+    tl.to("#scene-collecte-cam", { x: -460.8, y: 0, scale: 1.24, duration: 0.65, ease: "power2.inOut" }, 6.480);
+    tl.to("#scene-collecte-cam", { x: 0, y: 0, scale: 1, duration: 0.6, ease: "power2.inOut" }, 9.330);
+        tl.fromTo("#scene-collecte-ev-0", { opacity: 0, scale: 0.72, transformOrigin: "676px 165px" }, { opacity: 1, scale: 1, duration: 0.24, ease: "back.out(1.6)" }, 4.079);
+    tl.to("#scene-collecte-ev-0", { opacity: 0, scale: 1.15, duration: 0.25, ease: "power2.in" }, 5.409);
+    tl.fromTo("#scene-collecte-ev-1", { opacity: 0, scale: 0.72, transformOrigin: "602px 333px" }, { opacity: 1, scale: 1, duration: 0.24, ease: "back.out(1.6)" }, 5.012);
+    tl.to("#scene-collecte-ev-1", { opacity: 0, scale: 1.15, duration: 0.25, ease: "power2.in" }, 6.342);
+    tl.fromTo("#scene-collecte-ev-2", { opacity: 0, scale: 0.72, transformOrigin: "784px 333px" }, { opacity: 1, scale: 1, duration: 0.24, ease: "back.out(1.6)" }, 6.010);
+    tl.to("#scene-collecte-ev-2", { opacity: 0, scale: 1.15, duration: 0.25, ease: "power2.in" }, 7.340);
+    tl.fromTo("#scene-collecte-ev-3", { opacity: 0, scale: 0.96, transformOrigin: "1653px 333px" }, { opacity: 1, scale: 1, duration: 0.3, ease: "power3.out" }, 6.730);
+    tl.to("#scene-collecte-ev-3", { opacity: 0, duration: 0.3, ease: "power2.in" }, 9.130);
+    tl.fromTo("#scene-collecte-ev-4", { opacity: 0, scale: 0.72, transformOrigin: "1421px 122px" }, { opacity: 1, scale: 1, duration: 0.24, ease: "back.out(1.6)" }, 12.762);
+    tl.to("#scene-collecte-ev-4", { opacity: 0, scale: 1.15, duration: 0.25, ease: "power2.in" }, 14.092);
+    tl.fromTo("#scene-collecte-ev-5", { opacity: 0, scale: 0.72, transformOrigin: "1519px 122px" }, { opacity: 1, scale: 1, duration: 0.24, ease: "back.out(1.6)" }, 14.662);
+    tl.to("#scene-collecte-ev-5", { opacity: 0, scale: 1.15, duration: 0.25, ease: "power2.in" }, 15.992);
+    tl.fromTo("#scene-collecte-ev-6", { opacity: 0, scale: 0.72, transformOrigin: "1758px 122px" }, { opacity: 1, scale: 1, duration: 0.24, ease: "back.out(1.6)" }, 16.461);
+    tl.to("#scene-collecte-ev-6", { opacity: 0, scale: 1.15, duration: 0.25, ease: "power2.in" }, 17.791);
+    tl.fromTo("#scene-collecte-ev-7", { opacity: 0, scale: 0.72, transformOrigin: "1207px 135px" }, { opacity: 1, scale: 1, duration: 0.24, ease: "back.out(1.6)" }, 17.843);
+    tl.to("#scene-collecte-ev-7", { opacity: 0, scale: 1.15, duration: 0.25, ease: "power2.in" }, 19.098);
+    tl.fromTo("#scene-collecte-badge", { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.15);
+    window.__timelines["scene-collecte"] = tl;
+  </script>
+</template>

@@ -1,0 +1,243 @@
+1
+00:00:05,100 --> 00:00:08,428
+Gérer un centre de collecte de lait, c'est suivre chaque jour des
+
+2
+00:00:08,428 --> 00:00:10,937
+dizaines de producteurs et plusieurs collecteurs,
+
+3
+00:00:10,937 --> 00:00:13,241
+calculer les dettes et les crédits de chacun,
+
+4
+00:00:13,241 --> 00:00:15,700
+et les reporter correctement d'un mois à l'autre.
+
+5
+00:00:15,700 --> 00:00:19,312
+Sans une vue claire des chiffres, les erreurs coûtent cher.
+
+6
+00:00:19,312 --> 00:00:22,034
+Ce logiciel gère vos producteurs et collecteurs,
+
+7
+00:00:22,034 --> 00:00:24,926
+reporte automatiquement les dettes au mois suivant,
+
+8
+00:00:24,926 --> 00:00:27,875
+et vous donne des analyses claires, même hors-ligne.
+
+9
+00:00:28,844 --> 00:00:31,632
+L'application regroupe tout au même endroit :
+
+10
+00:00:31,632 --> 00:00:34,235
+tableau analytique, saisie de la collecte,
+
+11
+00:00:34,235 --> 00:00:37,705
+historique, rapport mensuel et paie, quai et débitmètre,
+
+12
+00:00:37,705 --> 00:00:40,319
+clients usines, producteurs et collecteurs.
+
+13
+00:00:40,319 --> 00:00:43,543
+Elle exporte en PDF arabe ou français et en Excel,
+
+14
+00:00:43,543 --> 00:00:45,994
+et sauvegarde vos données chaque jour.
+
+15
+00:00:48,548 --> 00:00:51,911
+Le tableau analytique donne une vue complète du mois :
+
+16
+00:00:51,911 --> 00:00:55,585
+lait collecté matin et soir, débitmètre comparé au déclaré,
+
+17
+00:00:55,585 --> 00:00:59,009
+lait vendu aux usines avec la marge, aliments 5N et 7N,
+
+18
+00:00:59,009 --> 00:01:02,073
+reste à payer et crédits reportés au mois suivant.
+
+19
+00:01:02,073 --> 00:01:04,779
+Les alertes signalent les écarts de débitmètre,
+
+20
+00:01:04,779 --> 00:01:09,098
+les producteurs inactifs avec dette et les contrôles qualité non conformes.
+
+21
+00:01:09,098 --> 00:01:11,598
+On peut filtrer par collecteur.
+
+22
+00:01:14,156 --> 00:01:16,947
+La saisie se fait par tranches de trois jours,
+
+23
+00:01:16,947 --> 00:01:18,293
+comme sur vos feuilles.
+
+24
+00:01:18,293 --> 00:01:22,323
+On choisit la tranche, on tape les litres du matin et du soir,
+
+25
+00:01:22,323 --> 00:01:24,468
+et le total se calcule tout seul.
+
+26
+00:01:24,468 --> 00:01:26,918
+La sauvegarde est automatique.
+
+27
+00:01:26,918 --> 00:01:30,700
+On peut aussi saisir jour par jour, voir le bilan du mois,
+
+28
+00:01:30,700 --> 00:01:33,243
+et l'imprimer en PDF arabe ou français.
+
+29
+00:01:35,804 --> 00:01:38,821
+L'historique réunit toutes les opérations :
+
+30
+00:01:38,821 --> 00:01:42,629
+collecte, quai, aliments, avances, paiements et ventes.
+
+31
+00:01:42,629 --> 00:01:46,001
+Des raccourcis comme Aujourd'hui, Ce Matin ou Ce Soir,
+
+32
+00:01:46,001 --> 00:01:48,623
+et des filtres par type ou par collecteur,
+
+33
+00:01:48,623 --> 00:01:52,307
+permettent de retrouver une opération en quelques secondes,
+
+34
+00:01:52,307 --> 00:01:54,804
+puis de l'exporter en PDF, Excel ou CSV.
+
+35
+00:01:57,332 --> 00:02:01,019
+Le rapport mensuel reprend le style de votre bilan Excel :
+
+36
+00:02:01,019 --> 00:02:03,943
+code en bleu, dette en jaune, crédit en rouge,
+
+37
+00:02:03,943 --> 00:02:05,419
+en arabe ou en français.
+
+38
+00:02:05,419 --> 00:02:09,482
+Dans l'onglet Paie et Émargement, on enregistre les paiements :
+
+39
+00:02:09,482 --> 00:02:11,094
+à payer, partiel ou payé.
+
+40
+00:02:11,094 --> 00:02:15,132
+Puis on imprime la feuille d'émargement avec la colonne signature.
+
+41
+00:02:17,684 --> 00:02:22,571
+Au quai, le débitmètre mesure le lait réellement livré par chaque collecteur.
+
+42
+00:02:22,571 --> 00:02:27,041
+Ici, avec le simulateur de pompe, on saisit le volume mesuré et le
+
+43
+00:02:27,041 --> 00:02:30,359
+volume déclaré : l'écart s'affiche immédiatement.
+
+44
+00:02:32,924 --> 00:02:35,653
+Pour chaque usine cliente, comme Délice,
+
+45
+00:02:35,653 --> 00:02:40,292
+Vitalait ou la Centrale Laitière, on suit les quantités acceptées et
+
+46
+00:02:40,292 --> 00:02:43,226
+rejetées, les contrôles labo DS, MG et H2O,
+
+47
+00:02:43,226 --> 00:02:45,086
+et les montants à encaisser.
+
+48
+00:02:45,086 --> 00:02:48,849
+Le bon de réception officiel s'imprime en un clic.
+
+49
+00:02:51,404 --> 00:02:53,751
+Chaque producteur a son profil complet,
+
+50
+00:02:53,751 --> 00:02:57,191
+avec tout son historique conservé sans aucune suppression.
+
+51
+00:02:57,191 --> 00:03:00,948
+Le crédit d'un mois passe automatiquement en dette le mois suivant,
+
+52
+00:03:00,948 --> 00:03:02,854
+et un paiement se fait en un clic.
+
+53
+00:03:02,854 --> 00:03:07,116
+Côté collecteur, on imprime la feuille de route de trois jours.
+
+54
+00:03:09,668 --> 00:03:13,318
+Dans les paramètres, on règle les tarifs du centre.
+
+55
+00:03:13,318 --> 00:03:16,529
+On peut sauvegarder en un clic ou programmer une sauvegarde
+
+56
+00:03:16,529 --> 00:03:19,359
+quotidienne, importer directement un classeur Excel,
+
+57
+00:03:19,359 --> 00:03:23,168
+et tester l'application en mode démo, sans toucher aux vraies données.
+
+58
+00:03:23,168 --> 00:03:26,530
+Des guides interactifs accompagnent chaque étape.
+
+59
+00:03:27,660 --> 00:03:30,420
+Une collecte maîtrisée, des comptes clairs,
+
+60
+00:03:30,420 --> 00:03:33,885
+et des documents prêts à imprimer, même sans internet.
+
+61
+00:03:34,796 --> 00:03:38,071
+Contactez Horizon Pesage pour une démonstration.

@@ -1,0 +1,120 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #0c241f;
+      overflow: hidden;
+      font-family: 'Inter', sans-serif;
+    }
+    .cam-wrap {
+      position: absolute;
+      left: 0; top: 0;
+      width: 1920px; height: 1080px;
+      will-change: transform;
+    }
+    .cam-wrap video {
+      position: absolute;
+      left: 0; top: 0;
+      width: 1920px; height: 1080px;
+      object-fit: cover;
+      display: block;
+    }
+    .hl-svg {
+      position: absolute;
+      left: 0; top: 0;
+      width: 1920px; height: 1080px;
+      pointer-events: none;
+    }
+    .scene-badge {
+      position: absolute;
+      top: 22px;
+      right: 26px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: rgba(12, 36, 31, 0.92);
+      border: 1.5px solid rgba(52, 211, 153, 0.55);
+      color: #ffffff;
+      font-family: 'Outfit', 'Inter', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      direction: ltr;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+      z-index: 20;
+    }
+    .benefits-bar {
+      position: absolute;
+      top: 18px;
+      left: 36px;
+      right: 36px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: nowrap;
+      gap: 12px;
+      direction: ltr;
+      z-index: 20;
+      pointer-events: none;
+    }
+    .benefit-pill {
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+      gap: 8px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(12, 36, 31, 0.92);
+      border: 1.5px solid rgba(52, 211, 153, 0.55);
+      color: #ffffff;
+      font-size: 28px;
+      font-weight: 600;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+    }
+    .bp-check {
+      color: #34d399;
+      font-weight: 800;
+    }
+  </style>
+  <div id="root" data-composition-id="scene-overview" data-width="1920" data-height="1080">
+    <div id="scene-overview-cam" class="cam-wrap" data-layout-allow-overflow>
+      <video id="scene-overview-vid" class="clip" src="assets/clips/01-overview.mp4" muted playsinline data-start="0" data-duration="17.304" data-track-index="0"></video>
+      <svg class="hl-svg" viewBox="0 0 1920 1080" data-layout-ignore>
+        <g id="scene-overview-ev-0" opacity="0"><rect x="4" y="75" width="233" height="916" rx="16" fill="rgba(16,185,129,0.07)" stroke="#10b981" stroke-width="5"/></g><g id="scene-overview-ev-1" opacity="0"><circle cx="119" cy="103" r="46" fill="rgba(16,185,129,0.14)" stroke="#0d7a66" stroke-width="5"/><circle cx="119" cy="103" r="58" fill="none" stroke="#10b981" stroke-width="3" stroke-dasharray="10 8"/></g><g id="scene-overview-ev-2" opacity="0"><circle cx="119" cy="142" r="46" fill="rgba(16,185,129,0.14)" stroke="#0d7a66" stroke-width="5"/><circle cx="119" cy="142" r="58" fill="none" stroke="#10b981" stroke-width="3" stroke-dasharray="10 8"/></g><g id="scene-overview-ev-3" opacity="0"><circle cx="119" cy="181" r="46" fill="rgba(16,185,129,0.14)" stroke="#0d7a66" stroke-width="5"/><circle cx="119" cy="181" r="58" fill="none" stroke="#10b981" stroke-width="3" stroke-dasharray="10 8"/></g><g id="scene-overview-ev-4" opacity="0"><circle cx="119" cy="220" r="46" fill="rgba(16,185,129,0.14)" stroke="#0d7a66" stroke-width="5"/><circle cx="119" cy="220" r="58" fill="none" stroke="#10b981" stroke-width="3" stroke-dasharray="10 8"/></g><g id="scene-overview-ev-5" opacity="0"><circle cx="119" cy="259" r="46" fill="rgba(16,185,129,0.14)" stroke="#0d7a66" stroke-width="5"/><circle cx="119" cy="259" r="58" fill="none" stroke="#10b981" stroke-width="3" stroke-dasharray="10 8"/></g><g id="scene-overview-ev-6" opacity="0"><circle cx="119" cy="298" r="46" fill="rgba(16,185,129,0.14)" stroke="#0d7a66" stroke-width="5"/><circle cx="119" cy="298" r="58" fill="none" stroke="#10b981" stroke-width="3" stroke-dasharray="10 8"/></g><g id="scene-overview-ev-7" opacity="0"><circle cx="119" cy="337" r="46" fill="rgba(16,185,129,0.14)" stroke="#0d7a66" stroke-width="5"/><circle cx="119" cy="337" r="58" fill="none" stroke="#10b981" stroke-width="3" stroke-dasharray="10 8"/></g><g id="scene-overview-ev-8" opacity="0"><circle cx="119" cy="220" r="46" fill="rgba(16,185,129,0.14)" stroke="#0d7a66" stroke-width="5"/><circle cx="119" cy="220" r="58" fill="none" stroke="#10b981" stroke-width="3" stroke-dasharray="10 8"/></g><g id="scene-overview-ev-9" opacity="0"><rect x="1563" y="120" width="122" height="49" rx="16" fill="rgba(245,158,11,0.09)" stroke="#f59e0b" stroke-width="5"/></g><g id="scene-overview-ev-10" opacity="0"><rect x="1657" y="4" width="142" height="49" rx="16" fill="rgba(245,158,11,0.09)" stroke="#f59e0b" stroke-width="5"/></g>
+      </svg>
+    </div>
+    
+    <div class="benefits-bar"><div class="benefit-pill" id="scene-overview-p-0"><span class="bp-check">✓</span>100 % Hors-Ligne</div><div class="benefit-pill" id="scene-overview-p-1"><span class="bp-check">✓</span>PDF Arabe / Français</div><div class="benefit-pill" id="scene-overview-p-2"><span class="bp-check">✓</span>Export Excel</div><div class="benefit-pill" id="scene-overview-p-3"><span class="bp-check">✓</span>Sauvegardes auto</div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+        tl.set("#scene-overview-cam", { x: 0, y: 0, scale: 1, transformOrigin: "0px 0px" }, 0);
+    tl.to("#scene-overview-cam", { x: 0, y: 0, scale: 1.18, duration: 0.65, ease: "power2.inOut" }, 0.500);
+    tl.to("#scene-overview-cam", { x: 0, y: 0, scale: 1, duration: 0.6, ease: "power2.inOut" }, 9.500);
+        tl.fromTo("#scene-overview-ev-0", { opacity: 0, scale: 0.96, transformOrigin: "119px 533px" }, { opacity: 1, scale: 1, duration: 0.3, ease: "power3.out" }, 0.050);
+    tl.to("#scene-overview-ev-0", { opacity: 0, duration: 0.3, ease: "power2.in" }, 2.379);
+    tl.fromTo("#scene-overview-ev-1", { opacity: 0, scale: 0.72, transformOrigin: "119px 103px" }, { opacity: 1, scale: 1, duration: 0.24, ease: "back.out(1.6)" }, 2.820);
+    tl.to("#scene-overview-ev-1", { opacity: 0, scale: 1.15, duration: 0.25, ease: "power2.in" }, 4.150);
+    tl.fromTo("#scene-overview-ev-2", { opacity: 0, scale: 0.72, transformOrigin: "119px 142px" }, { opacity: 1, scale: 1, duration: 0.24, ease: "back.out(1.6)" }, 4.417);
+    tl.to("#scene-overview-ev-2", { opacity: 0, scale: 1.15, duration: 0.25, ease: "power2.in" }, 5.747);
+    tl.fromTo("#scene-overview-ev-3", { opacity: 0, scale: 0.72, transformOrigin: "119px 181px" }, { opacity: 1, scale: 1, duration: 0.24, ease: "back.out(1.6)" }, 5.818);
+    tl.to("#scene-overview-ev-3", { opacity: 0, scale: 1.15, duration: 0.25, ease: "power2.in" }, 7.148);
+    tl.fromTo("#scene-overview-ev-4", { opacity: 0, scale: 0.72, transformOrigin: "119px 220px" }, { opacity: 1, scale: 1, duration: 0.24, ease: "back.out(1.6)" }, 7.019);
+    tl.to("#scene-overview-ev-4", { opacity: 0, scale: 1.15, duration: 0.25, ease: "power2.in" }, 8.349);
+    tl.fromTo("#scene-overview-ev-5", { opacity: 0, scale: 0.72, transformOrigin: "119px 259px" }, { opacity: 1, scale: 1, duration: 0.24, ease: "back.out(1.6)" }, 8.319);
+    tl.to("#scene-overview-ev-5", { opacity: 0, scale: 1.15, duration: 0.25, ease: "power2.in" }, 9.649);
+    tl.fromTo("#scene-overview-ev-6", { opacity: 0, scale: 0.72, transformOrigin: "119px 298px" }, { opacity: 1, scale: 1, duration: 0.24, ease: "back.out(1.6)" }, 9.519);
+    tl.to("#scene-overview-ev-6", { opacity: 0, scale: 1.15, duration: 0.25, ease: "power2.in" }, 10.849);
+    tl.fromTo("#scene-overview-ev-7", { opacity: 0, scale: 0.72, transformOrigin: "119px 337px" }, { opacity: 1, scale: 1, duration: 0.24, ease: "back.out(1.6)" }, 10.718);
+    tl.to("#scene-overview-ev-7", { opacity: 0, scale: 1.15, duration: 0.25, ease: "power2.in" }, 12.048);
+    tl.fromTo("#scene-overview-ev-8", { opacity: 0, scale: 0.72, transformOrigin: "119px 220px" }, { opacity: 1, scale: 1, duration: 0.24, ease: "back.out(1.6)" }, 11.917);
+    tl.to("#scene-overview-ev-8", { opacity: 0, scale: 1.15, duration: 0.25, ease: "power2.in" }, 13.247);
+    tl.fromTo("#scene-overview-ev-9", { opacity: 0, scale: 0.96, transformOrigin: "1624px 144px" }, { opacity: 1, scale: 1, duration: 0.3, ease: "power3.out" }, 12.970);
+    tl.to("#scene-overview-ev-9", { opacity: 0, duration: 0.3, ease: "power2.in" }, 15.370);
+    tl.fromTo("#scene-overview-ev-10", { opacity: 0, scale: 0.96, transformOrigin: "1727px 27px" }, { opacity: 1, scale: 1, duration: 0.3, ease: "power3.out" }, 14.880);
+    tl.to("#scene-overview-ev-10", { opacity: 0, duration: 0.3, ease: "power2.in" }, 17.104);
+    tl.fromTo("#scene-overview-p-0", { opacity: 0, y: 16, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.38, ease: "power3.out" }, 1.000);
+    tl.fromTo("#scene-overview-p-1", { opacity: 0, y: 16, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.38, ease: "power3.out" }, 6.000);
+    tl.fromTo("#scene-overview-p-2", { opacity: 0, y: 16, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.38, ease: "power3.out" }, 11.400);
+    tl.fromTo("#scene-overview-p-3", { opacity: 0, y: 16, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.38, ease: "power3.out" }, 14.000);
+    window.__timelines["scene-overview"] = tl;
+  </script>
+</template>

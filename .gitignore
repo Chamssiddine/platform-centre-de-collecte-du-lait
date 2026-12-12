@@ -4,6 +4,13 @@ release/
 release-artifacts/
 test-results/
 playwright-report/
+output/
+demo-video/build/
+demo-video/explore/
+demo-video/hf/.hyperframes/
+demo-video/hf/assets/
+demo-video/*.mp3
+.agents/
 *.log
 *.xlsx
 .DS_Store

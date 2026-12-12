@@ -61,7 +61,7 @@ export const GUIDES: GuideDefinition[] = [
     id: 'add-producer',
     ico: 'users',
     title: 'Ajouter un Producteur & ouvrir son profil',
-    summary: 'Créer un producteur, le rattacher à un collecteur et consulter son historique financier 6 mois.',
+    summary: 'Créer un producteur, le rattacher à un collecteur et consulter son historique financier complet.',
     steps: [
       {
         screen: 'producers',
@@ -78,8 +78,8 @@ export const GUIDES: GuideDefinition[] = [
       {
         screen: 'producers',
         selector: '#producersDirTable',
-        title: '3. Ouvrir le Profil Complet (6 mois)',
-        body: 'Cliquez sur le nom d’un producteur ou sur « Profil » pour voir son historique sur 6 mois, ses achats 5N/7N, ses avances et le report automatique de son Crédit.',
+        title: '3. Ouvrir le Profil Complet (Historique Complet)',
+        body: 'Cliquez sur le nom d’un producteur ou sur « Profil » pour voir tout son historique conservé sans suppression, ses achats 5N/7N, ses avances et le report automatique de son Crédit.',
       },
     ],
   },

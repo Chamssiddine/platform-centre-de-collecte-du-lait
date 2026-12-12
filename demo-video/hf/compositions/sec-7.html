@@ -1,0 +1,91 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #071915 0%, #0d3229 100%);
+      font-family: 'Outfit', 'Inter', sans-serif;
+      color: #ffffff;
+      overflow: hidden;
+      direction: ltr;
+    }
+    .sc-bg-num {
+      position: absolute;
+      right: 120px;
+      bottom: -40px;
+      font-size: 420px;
+      font-weight: 800;
+      color: rgba(16, 185, 129, 0.07);
+      line-height: 1;
+      pointer-events: none;
+    }
+    .sc-inner {
+      position: absolute;
+      left: 210px;
+      right: 210px;
+      top: 0;
+      bottom: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 22px;
+    }
+    .sc-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      font-family: 'Inter', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #34d399;
+    }
+    .sc-kicker-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #10b981;
+    }
+    .sc-title {
+      font-size: 84px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+      color: #ffffff;
+    }
+    .sc-line {
+      width: 130px;
+      height: 6px;
+      border-radius: 3px;
+      background: #10b981;
+    }
+    .sc-sub {
+      font-family: 'Inter', sans-serif;
+      font-size: 36px;
+      font-weight: 400;
+      color: #cde7df;
+      max-width: 1260px;
+      line-height: 1.38;
+    }
+  </style>
+  <div id="root" data-composition-id="sec-7" data-width="1920" data-height="1080">
+    <div class="sc-bg-num" id="sec-7-bg" data-layout-ignore>07</div>
+    <div class="sc-inner">
+      <div class="sc-kicker" id="sec-7-k"><span class="sc-kicker-dot"></span>Fonctionnalité 07 / 08</div>
+      <div class="sc-title" id="sec-7-t">Producteurs &amp; Collecteurs</div>
+      <div class="sc-line" id="sec-7-l"></div>
+      <div class="sc-sub" id="sec-7-s">Historique complet et dettes</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#sec-7-bg", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 0.02);
+    tl.fromTo("#sec-7-k", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.32, ease: "power4.out" }, 0.04);
+    tl.fromTo("#sec-7-t", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.38, ease: "power4.out" }, 0.08);
+    tl.fromTo("#sec-7-l", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.35, ease: "power3.out", transformOrigin: "left center" }, 0.14);
+    tl.fromTo("#sec-7-s", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.32, ease: "power3.out" }, 0.14);
+    tl.to(["#sec-7-k", "#sec-7-t", "#sec-7-l", "#sec-7-s", "#sec-7-bg"], { opacity: 0, y: -12, duration: 0.24, ease: "power2.in" }, 2.14);
+    window.__timelines["sec-7"] = tl;
+  </script>
+</template>

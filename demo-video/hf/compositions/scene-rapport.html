@@ -1,0 +1,111 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #0c241f;
+      overflow: hidden;
+      font-family: 'Inter', sans-serif;
+    }
+    .cam-wrap {
+      position: absolute;
+      left: 0; top: 0;
+      width: 1920px; height: 1080px;
+      will-change: transform;
+    }
+    .cam-wrap video {
+      position: absolute;
+      left: 0; top: 0;
+      width: 1920px; height: 1080px;
+      object-fit: cover;
+      display: block;
+    }
+    .hl-svg {
+      position: absolute;
+      left: 0; top: 0;
+      width: 1920px; height: 1080px;
+      pointer-events: none;
+    }
+    .scene-badge {
+      position: absolute;
+      top: 22px;
+      right: 26px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: rgba(12, 36, 31, 0.92);
+      border: 1.5px solid rgba(52, 211, 153, 0.55);
+      color: #ffffff;
+      font-family: 'Outfit', 'Inter', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      direction: ltr;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+      z-index: 20;
+    }
+    .benefits-bar {
+      position: absolute;
+      top: 18px;
+      left: 36px;
+      right: 36px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: nowrap;
+      gap: 12px;
+      direction: ltr;
+      z-index: 20;
+      pointer-events: none;
+    }
+    .benefit-pill {
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+      gap: 8px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(12, 36, 31, 0.92);
+      border: 1.5px solid rgba(52, 211, 153, 0.55);
+      color: #ffffff;
+      font-size: 28px;
+      font-weight: 600;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+    }
+    .bp-check {
+      color: #34d399;
+      font-weight: 800;
+    }
+  </style>
+  <div id="root" data-composition-id="scene-rapport" data-width="1920" data-height="1080">
+    <div id="scene-rapport-cam" class="cam-wrap" data-layout-allow-overflow>
+      <video id="scene-rapport-vid" class="clip" src="assets/clips/05-rapport.mp4" muted playsinline data-start="0" data-duration="17.952" data-track-index="0"></video>
+      <svg class="hl-svg" viewBox="0 0 1920 1080" data-layout-ignore>
+        <g id="scene-rapport-ev-0" opacity="0"><rect x="270" y="419" width="1618" height="403" rx="16" fill="rgba(16,185,129,0.07)" stroke="#10b981" stroke-width="5"/></g><g id="scene-rapport-ev-1" opacity="0"><circle cx="1704" cy="194" r="31" fill="rgba(16,185,129,0.14)" stroke="#0d7a66" stroke-width="5"/><circle cx="1704" cy="194" r="43" fill="none" stroke="#10b981" stroke-width="3" stroke-dasharray="10 8"/></g><g id="scene-rapport-ev-2" opacity="0"><circle cx="1285" cy="144" r="46" fill="rgba(16,185,129,0.14)" stroke="#0d7a66" stroke-width="5"/><circle cx="1285" cy="144" r="58" fill="none" stroke="#10b981" stroke-width="3" stroke-dasharray="10 8"/></g><g id="scene-rapport-ev-3" opacity="0"><circle cx="1834" cy="473" r="28" fill="rgba(16,185,129,0.14)" stroke="#0d7a66" stroke-width="5"/><circle cx="1834" cy="473" r="40" fill="none" stroke="#10b981" stroke-width="3" stroke-dasharray="10 8"/></g><g id="scene-rapport-ev-4" opacity="0"><circle cx="1153" cy="750" r="46" fill="rgba(16,185,129,0.14)" stroke="#0d7a66" stroke-width="5"/><circle cx="1153" cy="750" r="58" fill="none" stroke="#10b981" stroke-width="3" stroke-dasharray="10 8"/></g><g id="scene-rapport-ev-5" opacity="0"><rect x="272" y="444" width="1614" height="59" rx="16" fill="rgba(245,158,11,0.09)" stroke="#f59e0b" stroke-width="5"/></g><g id="scene-rapport-ev-6" opacity="0"><circle cx="1622" cy="144" r="46" fill="rgba(16,185,129,0.14)" stroke="#0d7a66" stroke-width="5"/><circle cx="1622" cy="144" r="58" fill="none" stroke="#10b981" stroke-width="3" stroke-dasharray="10 8"/></g><g id="scene-rapport-ev-7" opacity="0"><circle cx="1207" cy="135" r="31" fill="rgba(16,185,129,0.14)" stroke="#0d7a66" stroke-width="5"/><circle cx="1207" cy="135" r="43" fill="none" stroke="#10b981" stroke-width="3" stroke-dasharray="10 8"/></g>
+      </svg>
+    </div>
+    <div class="scene-badge" id="scene-rapport-badge">04 · Rapport Mensuel &amp; Paie</div>
+    
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+        tl.set("#scene-rapport-cam", { x: 0, y: 0, scale: 1, transformOrigin: "0px 0px" }, 0);
+    tl.to("#scene-rapport-cam", { x: -378.0, y: -46.5, scale: 1.24, duration: 0.65, ease: "power2.inOut" }, 11.192);
+    tl.to("#scene-rapport-cam", { x: 0, y: 0, scale: 1, duration: 0.6, ease: "power2.inOut" }, 14.042);
+        tl.fromTo("#scene-rapport-ev-0", { opacity: 0, scale: 0.96, transformOrigin: "1079px 620px" }, { opacity: 1, scale: 1, duration: 0.3, ease: "power3.out" }, 3.318);
+    tl.to("#scene-rapport-ev-0", { opacity: 0, duration: 0.3, ease: "power2.in" }, 5.718);
+    tl.fromTo("#scene-rapport-ev-1", { opacity: 0, scale: 0.72, transformOrigin: "1704px 194px" }, { opacity: 1, scale: 1, duration: 0.24, ease: "back.out(1.6)" }, 6.666);
+    tl.to("#scene-rapport-ev-1", { opacity: 0, scale: 1.15, duration: 0.25, ease: "power2.in" }, 7.996);
+    tl.fromTo("#scene-rapport-ev-2", { opacity: 0, scale: 0.72, transformOrigin: "1285px 144px" }, { opacity: 1, scale: 1, duration: 0.24, ease: "back.out(1.6)" }, 8.466);
+    tl.to("#scene-rapport-ev-2", { opacity: 0, scale: 1.15, duration: 0.25, ease: "power2.in" }, 9.796);
+    tl.fromTo("#scene-rapport-ev-3", { opacity: 0, scale: 0.72, transformOrigin: "1834px 473px" }, { opacity: 1, scale: 1, duration: 0.24, ease: "back.out(1.6)" }, 9.630);
+    tl.to("#scene-rapport-ev-3", { opacity: 0, scale: 1.15, duration: 0.25, ease: "power2.in" }, 10.960);
+    tl.fromTo("#scene-rapport-ev-4", { opacity: 0, scale: 0.72, transformOrigin: "1153px 750px" }, { opacity: 1, scale: 1, duration: 0.24, ease: "back.out(1.6)" }, 10.631);
+    tl.to("#scene-rapport-ev-4", { opacity: 0, scale: 1.15, duration: 0.25, ease: "power2.in" }, 11.961);
+    tl.fromTo("#scene-rapport-ev-5", { opacity: 0, scale: 0.96, transformOrigin: "1079px 473px" }, { opacity: 1, scale: 1, duration: 0.3, ease: "power3.out" }, 11.442);
+    tl.to("#scene-rapport-ev-5", { opacity: 0, duration: 0.3, ease: "power2.in" }, 13.842);
+    tl.fromTo("#scene-rapport-ev-6", { opacity: 0, scale: 0.72, transformOrigin: "1622px 144px" }, { opacity: 1, scale: 1, duration: 0.24, ease: "back.out(1.6)" }, 14.066);
+    tl.to("#scene-rapport-ev-6", { opacity: 0, scale: 1.15, duration: 0.25, ease: "power2.in" }, 15.396);
+    tl.fromTo("#scene-rapport-ev-7", { opacity: 0, scale: 0.72, transformOrigin: "1207px 135px" }, { opacity: 1, scale: 1, duration: 0.24, ease: "back.out(1.6)" }, 15.649);
+    tl.to("#scene-rapport-ev-7", { opacity: 0, scale: 1.15, duration: 0.25, ease: "power2.in" }, 16.979);
+    tl.fromTo("#scene-rapport-badge", { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.15);
+    window.__timelines["scene-rapport"] = tl;
+  </script>
+</template>

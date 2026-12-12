@@ -1,0 +1,114 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #071915 0%, #0d2e26 55%, #071915 100%);
+      font-family: 'Outfit', 'Inter', sans-serif;
+      color: #ffffff;
+      overflow: hidden;
+      direction: ltr;
+    }
+    .ec-glow {
+      position: absolute;
+      width: 960px; height: 960px;
+      left: 480px; top: 60px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.2) 0%, rgba(16, 185, 129, 0) 68%);
+    }
+    .ec-wrap {
+      position: absolute;
+      inset: 95px 192px 150px 192px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 22px;
+    }
+    .ec-logo {
+      background: #ffffff;
+      padding: 18px 34px;
+      border-radius: 20px;
+      box-shadow: 0 22px 54px rgba(0,0,0,0.4);
+    }
+    .ec-logo img {
+      height: 112px;
+      width: auto;
+      display: block;
+    }
+    .ec-company {
+      font-size: 64px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .ec-desc {
+      font-family: 'Inter', sans-serif;
+      font-size: 30px;
+      font-weight: 500;
+      color: #cde7df;
+    }
+    .ec-services {
+      font-family: 'Inter', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #34d399;
+    }
+    .ec-contacts {
+      display: flex;
+      gap: 28px;
+      margin-top: 12px;
+      direction: ltr;
+    }
+    .ec-box {
+      font-family: 'Inter', sans-serif;
+      background: rgba(255,255,255,0.08);
+      border: 1.5px solid rgba(52, 211, 153, 0.45);
+      border-radius: 16px;
+      padding: 18px 34px;
+      font-size: 28px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .ec-cta {
+      margin-top: 10px;
+      font-family: 'Inter', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: #071915;
+      background: #34d399;
+      padding: 14px 36px;
+      border-radius: 999px;
+      box-shadow: 0 12px 30px rgba(16, 185, 129, 0.35);
+    }
+  </style>
+  <div id="root" data-composition-id="end-card" data-width="1920" data-height="1080">
+    <div class="ec-glow" id="ec-glow" data-layout-ignore></div>
+    <div class="ec-wrap">
+      <div class="ec-logo" id="ec-logo">
+        <img src="assets/images/horizon.png" alt="Horizon Pesage" />
+      </div>
+      <div class="ec-company" id="ec-company">Horizon Pesage</div>
+      <div class="ec-desc" id="ec-desc">Spécialiste du Matériel de Pesage Industriel &amp; Commercial</div>
+      <div class="ec-services" id="ec-services">Vente • Maintenance • Étalonnage</div>
+      <div class="ec-contacts" id="ec-contacts">
+        <div class="ec-box">☎ 97 026 430 / 28 299 990</div>
+        <div class="ec-box">✉ horizonpesage@outlook.com</div>
+      </div>
+      <div class="ec-cta" id="ec-cta">Contactez-nous pour une démonstration</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#ec-glow", { opacity: 0.4, scale: 0.9 }, { opacity: 0.9, scale: 1.08, duration: 7.58, ease: "sine.inOut" }, 0);
+    tl.fromTo("#ec-logo", { opacity: 0, y: 24, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "power4.out" }, 0.1);
+    tl.fromTo("#ec-company", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power4.out" }, 0.26);
+    tl.fromTo("#ec-desc", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.42, ease: "power3.out" }, 0.4);
+    tl.fromTo("#ec-services", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.52);
+    tl.fromTo("#ec-contacts", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.48, ease: "power3.out" }, 0.66);
+    tl.fromTo("#ec-cta", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.5)" }, 0.88);
+    window.__timelines["end-card"] = tl;
+  </script>
+</template>

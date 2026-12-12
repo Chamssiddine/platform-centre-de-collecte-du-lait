@@ -1,0 +1,129 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #071915 0%, #0d2e26 100%);
+      font-family: 'Outfit', 'Inter', sans-serif;
+      color: #ffffff;
+      overflow: hidden;
+      direction: ltr;
+    }
+    .rc-header {
+      position: absolute;
+      top: 56px;
+      left: 140px;
+      right: 140px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+    .rc-h1 {
+      font-size: 52px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .rc-tag {
+      font-family: 'Inter', sans-serif;
+      font-size: 28px;
+      font-weight: 600;
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(110, 231, 183, 0.35);
+      padding: 8px 22px;
+      border-radius: 999px;
+    }
+    .rc-grid {
+      position: absolute;
+      top: 152px;
+      left: 140px;
+      right: 140px;
+      bottom: 185px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 28px;
+    }
+    .rc-card {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid rgba(52, 211, 153, 0.32);
+      background: #0c241f;
+      box-shadow: 0 20px 44px rgba(0,0,0,0.38);
+    }
+    .rc-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top left;
+      display: block;
+    }
+    .rc-cap {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      padding: 16px 22px;
+      background: linear-gradient(180deg, rgba(7,25,21,0) 0%, rgba(7,25,21,0.92) 45%);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+    .rc-cap-t {
+      font-size: 30px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .rc-cap-s {
+      font-family: 'Inter', sans-serif;
+      font-size: 28px;
+      color: #a7f3d0;
+    }
+  </style>
+  <div id="root" data-composition-id="scene-recap" data-width="1920" data-height="1080">
+    <div class="rc-header" id="rc-header">
+      <div class="rc-h1">Tout votre centre en un coup d&#x27;œil</div>
+      <div class="rc-tag">Collecte · Paie · Usines · 100 % Hors-Ligne</div>
+    </div>
+    <div class="rc-grid">
+      
+      <div class="rc-card" id="rc-card-0">
+        <img src="assets/stills/recap-analytics.jpg" alt="Tableau Analytique" />
+        <div class="rc-cap">
+          <div class="rc-cap-t">Tableau Analytique</div>
+          <div class="rc-cap-s">Volumes, marges &amp; alertes</div>
+        </div>
+      </div>
+      <div class="rc-card" id="rc-card-1">
+        <img src="assets/stills/recap-collecte.jpg" alt="Saisie Collecte" />
+        <div class="rc-cap">
+          <div class="rc-cap-t">Saisie Collecte</div>
+          <div class="rc-cap-s">Grille Matin / Soir &amp; Bilan</div>
+        </div>
+      </div>
+      <div class="rc-card" id="rc-card-2">
+        <img src="assets/stills/recap-rapport.jpg" alt="Rapport &amp; Paie" />
+        <div class="rc-cap">
+          <div class="rc-cap-t">Rapport &amp; Paie</div>
+          <div class="rc-cap-s">Bilan Excel &amp; Émargement</div>
+        </div>
+      </div>
+      <div class="rc-card" id="rc-card-3">
+        <img src="assets/stills/recap-clients.jpg" alt="Clients Usines" />
+        <div class="rc-cap">
+          <div class="rc-cap-t">Clients Usines</div>
+          <div class="rc-cap-s">Bons de réception &amp; labo</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#rc-header", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.05);
+        tl.fromTo("#rc-card-0", { opacity: 0, y: 28, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "power4.out" }, 0.25);
+    tl.fromTo("#rc-card-1", { opacity: 0, y: 28, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "power4.out" }, 0.67);
+    tl.fromTo("#rc-card-2", { opacity: 0, y: 28, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "power4.out" }, 1.09);
+    tl.fromTo("#rc-card-3", { opacity: 0, y: 28, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "power4.out" }, 1.51);
+    tl.to(["#rc-header", "#rc-card-0", "#rc-card-1", "#rc-card-2", "#rc-card-3"], { opacity: 0, duration: 0.35, ease: "power2.in" }, 7.34);
+    window.__timelines["scene-recap"] = tl;
+  </script>
+</template>

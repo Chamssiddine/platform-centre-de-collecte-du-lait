@@ -1,0 +1,346 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: visible;
+    }
+    .cap-line {
+      position: absolute;
+      left: 192px;
+      right: 192px;
+      bottom: 68px;
+      text-align: center;
+      visibility: hidden;
+      opacity: 0;
+      font-family: 'Inter', sans-serif;
+      direction: ltr;
+      overflow: visible;
+    }
+    .cap-line span {
+      display: inline-block;
+      background: rgba(7, 25, 21, 0.88);
+      color: #ffffff;
+      font-size: 32px;
+      font-weight: 600;
+      line-height: 1.38;
+      padding: 12px 26px;
+      border-radius: 14px;
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      max-width: 1480px;
+    }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1920" data-height="1080" data-layout-allow-caption-zone>
+    <div class="cap-line" id="cap-0"><span>Gérer un centre de collecte de lait, c&#x27;est suivre chaque jour des</span></div>
+    <div class="cap-line" id="cap-1"><span>dizaines de producteurs et plusieurs collecteurs,</span></div>
+    <div class="cap-line" id="cap-2"><span>calculer les dettes et les crédits de chacun,</span></div>
+    <div class="cap-line" id="cap-3"><span>et les reporter correctement d&#x27;un mois à l&#x27;autre.</span></div>
+    <div class="cap-line" id="cap-4"><span>Sans une vue claire des chiffres, les erreurs coûtent cher.</span></div>
+    <div class="cap-line" id="cap-5"><span>Ce logiciel gère vos producteurs et collecteurs,</span></div>
+    <div class="cap-line" id="cap-6"><span>reporte automatiquement les dettes au mois suivant,</span></div>
+    <div class="cap-line" id="cap-7"><span>et vous donne des analyses claires, même hors-ligne.</span></div>
+    <div class="cap-line" id="cap-8"><span>L&#x27;application regroupe tout au même endroit :</span></div>
+    <div class="cap-line" id="cap-9"><span>tableau analytique, saisie de la collecte,</span></div>
+    <div class="cap-line" id="cap-10"><span>historique, rapport mensuel et paie, quai et débitmètre,</span></div>
+    <div class="cap-line" id="cap-11"><span>clients usines, producteurs et collecteurs.</span></div>
+    <div class="cap-line" id="cap-12"><span>Elle exporte en PDF arabe ou français et en Excel,</span></div>
+    <div class="cap-line" id="cap-13"><span>et sauvegarde vos données chaque jour.</span></div>
+    <div class="cap-line" id="cap-14"><span>Le tableau analytique donne une vue complète du mois :</span></div>
+    <div class="cap-line" id="cap-15"><span>lait collecté matin et soir, débitmètre comparé au déclaré,</span></div>
+    <div class="cap-line" id="cap-16"><span>lait vendu aux usines avec la marge, aliments 5N et 7N,</span></div>
+    <div class="cap-line" id="cap-17"><span>reste à payer et crédits reportés au mois suivant.</span></div>
+    <div class="cap-line" id="cap-18"><span>Les alertes signalent les écarts de débitmètre,</span></div>
+    <div class="cap-line" id="cap-19"><span>les producteurs inactifs avec dette et les contrôles qualité non conformes.</span></div>
+    <div class="cap-line" id="cap-20"><span>On peut filtrer par collecteur.</span></div>
+    <div class="cap-line" id="cap-21"><span>La saisie se fait par tranches de trois jours,</span></div>
+    <div class="cap-line" id="cap-22"><span>comme sur vos feuilles.</span></div>
+    <div class="cap-line" id="cap-23"><span>On choisit la tranche, on tape les litres du matin et du soir,</span></div>
+    <div class="cap-line" id="cap-24"><span>et le total se calcule tout seul.</span></div>
+    <div class="cap-line" id="cap-25"><span>La sauvegarde est automatique.</span></div>
+    <div class="cap-line" id="cap-26"><span>On peut aussi saisir jour par jour, voir le bilan du mois,</span></div>
+    <div class="cap-line" id="cap-27"><span>et l&#x27;imprimer en PDF arabe ou français.</span></div>
+    <div class="cap-line" id="cap-28"><span>L&#x27;historique réunit toutes les opérations :</span></div>
+    <div class="cap-line" id="cap-29"><span>collecte, quai, aliments, avances, paiements et ventes.</span></div>
+    <div class="cap-line" id="cap-30"><span>Des raccourcis comme Aujourd&#x27;hui, Ce Matin ou Ce Soir,</span></div>
+    <div class="cap-line" id="cap-31"><span>et des filtres par type ou par collecteur,</span></div>
+    <div class="cap-line" id="cap-32"><span>permettent de retrouver une opération en quelques secondes,</span></div>
+    <div class="cap-line" id="cap-33"><span>puis de l&#x27;exporter en PDF, Excel ou CSV.</span></div>
+    <div class="cap-line" id="cap-34"><span>Le rapport mensuel reprend le style de votre bilan Excel :</span></div>
+    <div class="cap-line" id="cap-35"><span>code en bleu, dette en jaune, crédit en rouge,</span></div>
+    <div class="cap-line" id="cap-36"><span>en arabe ou en français.</span></div>
+    <div class="cap-line" id="cap-37"><span>Dans l&#x27;onglet Paie et Émargement, on enregistre les paiements :</span></div>
+    <div class="cap-line" id="cap-38"><span>à payer, partiel ou payé.</span></div>
+    <div class="cap-line" id="cap-39"><span>Puis on imprime la feuille d&#x27;émargement avec la colonne signature.</span></div>
+    <div class="cap-line" id="cap-40"><span>Au quai, le débitmètre mesure le lait réellement livré par chaque collecteur.</span></div>
+    <div class="cap-line" id="cap-41"><span>Ici, avec le simulateur de pompe, on saisit le volume mesuré et le</span></div>
+    <div class="cap-line" id="cap-42"><span>volume déclaré : l&#x27;écart s&#x27;affiche immédiatement.</span></div>
+    <div class="cap-line" id="cap-43"><span>Pour chaque usine cliente, comme Délice,</span></div>
+    <div class="cap-line" id="cap-44"><span>Vitalait ou la Centrale Laitière, on suit les quantités acceptées et</span></div>
+    <div class="cap-line" id="cap-45"><span>rejetées, les contrôles labo DS, MG et H2O,</span></div>
+    <div class="cap-line" id="cap-46"><span>et les montants à encaisser.</span></div>
+    <div class="cap-line" id="cap-47"><span>Le bon de réception officiel s&#x27;imprime en un clic.</span></div>
+    <div class="cap-line" id="cap-48"><span>Chaque producteur a son profil complet,</span></div>
+    <div class="cap-line" id="cap-49"><span>avec tout son historique conservé sans aucune suppression.</span></div>
+    <div class="cap-line" id="cap-50"><span>Le crédit d&#x27;un mois passe automatiquement en dette le mois suivant,</span></div>
+    <div class="cap-line" id="cap-51"><span>et un paiement se fait en un clic.</span></div>
+    <div class="cap-line" id="cap-52"><span>Côté collecteur, on imprime la feuille de route de trois jours.</span></div>
+    <div class="cap-line" id="cap-53"><span>Dans les paramètres, on règle les tarifs du centre.</span></div>
+    <div class="cap-line" id="cap-54"><span>On peut sauvegarder en un clic ou programmer une sauvegarde</span></div>
+    <div class="cap-line" id="cap-55"><span>quotidienne, importer directement un classeur Excel,</span></div>
+    <div class="cap-line" id="cap-56"><span>et tester l&#x27;application en mode démo, sans toucher aux vraies données.</span></div>
+    <div class="cap-line" id="cap-57"><span>Des guides interactifs accompagnent chaque étape.</span></div>
+    <div class="cap-line" id="cap-58"><span>Une collecte maîtrisée, des comptes clairs,</span></div>
+    <div class="cap-line" id="cap-59"><span>et des documents prêts à imprimer, même sans internet.</span></div>
+    <div class="cap-line" id="cap-60"><span>Contactez Horizon Pesage pour une démonstration.</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+        tl.set("#cap-0", { visibility: "visible", opacity: 0 }, 5.100);
+    tl.to("#cap-0", { opacity: 1, duration: 0.12, ease: "power2.out" }, 5.100);
+    tl.to("#cap-0", { opacity: 0, duration: 0.12, ease: "power2.in" }, 8.308);
+    tl.set("#cap-0", { opacity: 0, visibility: "hidden" }, 8.428);
+    tl.set("#cap-1", { visibility: "visible", opacity: 0 }, 8.428);
+    tl.to("#cap-1", { opacity: 1, duration: 0.12, ease: "power2.out" }, 8.428);
+    tl.to("#cap-1", { opacity: 0, duration: 0.12, ease: "power2.in" }, 10.817);
+    tl.set("#cap-1", { opacity: 0, visibility: "hidden" }, 10.937);
+    tl.set("#cap-2", { visibility: "visible", opacity: 0 }, 10.937);
+    tl.to("#cap-2", { opacity: 1, duration: 0.12, ease: "power2.out" }, 10.937);
+    tl.to("#cap-2", { opacity: 0, duration: 0.12, ease: "power2.in" }, 13.121);
+    tl.set("#cap-2", { opacity: 0, visibility: "hidden" }, 13.241);
+    tl.set("#cap-3", { visibility: "visible", opacity: 0 }, 13.241);
+    tl.to("#cap-3", { opacity: 1, duration: 0.12, ease: "power2.out" }, 13.241);
+    tl.to("#cap-3", { opacity: 0, duration: 0.12, ease: "power2.in" }, 15.580);
+    tl.set("#cap-3", { opacity: 0, visibility: "hidden" }, 15.700);
+    tl.set("#cap-4", { visibility: "visible", opacity: 0 }, 15.700);
+    tl.to("#cap-4", { opacity: 1, duration: 0.12, ease: "power2.out" }, 15.700);
+    tl.to("#cap-4", { opacity: 0, duration: 0.12, ease: "power2.in" }, 19.192);
+    tl.set("#cap-4", { opacity: 0, visibility: "hidden" }, 19.312);
+    tl.set("#cap-5", { visibility: "visible", opacity: 0 }, 19.312);
+    tl.to("#cap-5", { opacity: 1, duration: 0.12, ease: "power2.out" }, 19.312);
+    tl.to("#cap-5", { opacity: 0, duration: 0.12, ease: "power2.in" }, 21.914);
+    tl.set("#cap-5", { opacity: 0, visibility: "hidden" }, 22.034);
+    tl.set("#cap-6", { visibility: "visible", opacity: 0 }, 22.034);
+    tl.to("#cap-6", { opacity: 1, duration: 0.12, ease: "power2.out" }, 22.034);
+    tl.to("#cap-6", { opacity: 0, duration: 0.12, ease: "power2.in" }, 24.806);
+    tl.set("#cap-6", { opacity: 0, visibility: "hidden" }, 24.926);
+    tl.set("#cap-7", { visibility: "visible", opacity: 0 }, 24.926);
+    tl.to("#cap-7", { opacity: 1, duration: 0.12, ease: "power2.out" }, 24.926);
+    tl.to("#cap-7", { opacity: 0, duration: 0.12, ease: "power2.in" }, 27.755);
+    tl.set("#cap-7", { opacity: 0, visibility: "hidden" }, 27.875);
+    tl.set("#cap-8", { visibility: "visible", opacity: 0 }, 28.844);
+    tl.to("#cap-8", { opacity: 1, duration: 0.12, ease: "power2.out" }, 28.844);
+    tl.to("#cap-8", { opacity: 0, duration: 0.12, ease: "power2.in" }, 31.512);
+    tl.set("#cap-8", { opacity: 0, visibility: "hidden" }, 31.632);
+    tl.set("#cap-9", { visibility: "visible", opacity: 0 }, 31.632);
+    tl.to("#cap-9", { opacity: 1, duration: 0.12, ease: "power2.out" }, 31.632);
+    tl.to("#cap-9", { opacity: 0, duration: 0.12, ease: "power2.in" }, 34.115);
+    tl.set("#cap-9", { opacity: 0, visibility: "hidden" }, 34.235);
+    tl.set("#cap-10", { visibility: "visible", opacity: 0 }, 34.235);
+    tl.to("#cap-10", { opacity: 1, duration: 0.12, ease: "power2.out" }, 34.235);
+    tl.to("#cap-10", { opacity: 0, duration: 0.12, ease: "power2.in" }, 37.585);
+    tl.set("#cap-10", { opacity: 0, visibility: "hidden" }, 37.705);
+    tl.set("#cap-11", { visibility: "visible", opacity: 0 }, 37.705);
+    tl.to("#cap-11", { opacity: 1, duration: 0.12, ease: "power2.out" }, 37.705);
+    tl.to("#cap-11", { opacity: 0, duration: 0.12, ease: "power2.in" }, 40.199);
+    tl.set("#cap-11", { opacity: 0, visibility: "hidden" }, 40.319);
+    tl.set("#cap-12", { visibility: "visible", opacity: 0 }, 40.319);
+    tl.to("#cap-12", { opacity: 1, duration: 0.12, ease: "power2.out" }, 40.319);
+    tl.to("#cap-12", { opacity: 0, duration: 0.12, ease: "power2.in" }, 43.423);
+    tl.set("#cap-12", { opacity: 0, visibility: "hidden" }, 43.543);
+    tl.set("#cap-13", { visibility: "visible", opacity: 0 }, 43.543);
+    tl.to("#cap-13", { opacity: 1, duration: 0.12, ease: "power2.out" }, 43.543);
+    tl.to("#cap-13", { opacity: 0, duration: 0.12, ease: "power2.in" }, 45.874);
+    tl.set("#cap-13", { opacity: 0, visibility: "hidden" }, 45.994);
+    tl.set("#cap-14", { visibility: "visible", opacity: 0 }, 48.548);
+    tl.to("#cap-14", { opacity: 1, duration: 0.12, ease: "power2.out" }, 48.548);
+    tl.to("#cap-14", { opacity: 0, duration: 0.12, ease: "power2.in" }, 51.791);
+    tl.set("#cap-14", { opacity: 0, visibility: "hidden" }, 51.911);
+    tl.set("#cap-15", { visibility: "visible", opacity: 0 }, 51.911);
+    tl.to("#cap-15", { opacity: 1, duration: 0.12, ease: "power2.out" }, 51.911);
+    tl.to("#cap-15", { opacity: 0, duration: 0.12, ease: "power2.in" }, 55.465);
+    tl.set("#cap-15", { opacity: 0, visibility: "hidden" }, 55.585);
+    tl.set("#cap-16", { visibility: "visible", opacity: 0 }, 55.585);
+    tl.to("#cap-16", { opacity: 1, duration: 0.12, ease: "power2.out" }, 55.585);
+    tl.to("#cap-16", { opacity: 0, duration: 0.12, ease: "power2.in" }, 58.889);
+    tl.set("#cap-16", { opacity: 0, visibility: "hidden" }, 59.009);
+    tl.set("#cap-17", { visibility: "visible", opacity: 0 }, 59.009);
+    tl.to("#cap-17", { opacity: 1, duration: 0.12, ease: "power2.out" }, 59.009);
+    tl.to("#cap-17", { opacity: 0, duration: 0.12, ease: "power2.in" }, 61.953);
+    tl.set("#cap-17", { opacity: 0, visibility: "hidden" }, 62.073);
+    tl.set("#cap-18", { visibility: "visible", opacity: 0 }, 62.073);
+    tl.to("#cap-18", { opacity: 1, duration: 0.12, ease: "power2.out" }, 62.073);
+    tl.to("#cap-18", { opacity: 0, duration: 0.12, ease: "power2.in" }, 64.659);
+    tl.set("#cap-18", { opacity: 0, visibility: "hidden" }, 64.779);
+    tl.set("#cap-19", { visibility: "visible", opacity: 0 }, 64.779);
+    tl.to("#cap-19", { opacity: 1, duration: 0.12, ease: "power2.out" }, 64.779);
+    tl.to("#cap-19", { opacity: 0, duration: 0.12, ease: "power2.in" }, 68.978);
+    tl.set("#cap-19", { opacity: 0, visibility: "hidden" }, 69.098);
+    tl.set("#cap-20", { visibility: "visible", opacity: 0 }, 69.098);
+    tl.to("#cap-20", { opacity: 1, duration: 0.12, ease: "power2.out" }, 69.098);
+    tl.to("#cap-20", { opacity: 0, duration: 0.12, ease: "power2.in" }, 71.478);
+    tl.set("#cap-20", { opacity: 0, visibility: "hidden" }, 71.598);
+    tl.set("#cap-21", { visibility: "visible", opacity: 0 }, 74.156);
+    tl.to("#cap-21", { opacity: 1, duration: 0.12, ease: "power2.out" }, 74.156);
+    tl.to("#cap-21", { opacity: 0, duration: 0.12, ease: "power2.in" }, 76.827);
+    tl.set("#cap-21", { opacity: 0, visibility: "hidden" }, 76.947);
+    tl.set("#cap-22", { visibility: "visible", opacity: 0 }, 76.947);
+    tl.to("#cap-22", { opacity: 1, duration: 0.12, ease: "power2.out" }, 76.947);
+    tl.to("#cap-22", { opacity: 0, duration: 0.12, ease: "power2.in" }, 78.173);
+    tl.set("#cap-22", { opacity: 0, visibility: "hidden" }, 78.293);
+    tl.set("#cap-23", { visibility: "visible", opacity: 0 }, 78.293);
+    tl.to("#cap-23", { opacity: 1, duration: 0.12, ease: "power2.out" }, 78.293);
+    tl.to("#cap-23", { opacity: 0, duration: 0.12, ease: "power2.in" }, 82.203);
+    tl.set("#cap-23", { opacity: 0, visibility: "hidden" }, 82.323);
+    tl.set("#cap-24", { visibility: "visible", opacity: 0 }, 82.323);
+    tl.to("#cap-24", { opacity: 1, duration: 0.12, ease: "power2.out" }, 82.323);
+    tl.to("#cap-24", { opacity: 0, duration: 0.12, ease: "power2.in" }, 84.348);
+    tl.set("#cap-24", { opacity: 0, visibility: "hidden" }, 84.468);
+    tl.set("#cap-25", { visibility: "visible", opacity: 0 }, 84.468);
+    tl.to("#cap-25", { opacity: 1, duration: 0.12, ease: "power2.out" }, 84.468);
+    tl.to("#cap-25", { opacity: 0, duration: 0.12, ease: "power2.in" }, 86.798);
+    tl.set("#cap-25", { opacity: 0, visibility: "hidden" }, 86.918);
+    tl.set("#cap-26", { visibility: "visible", opacity: 0 }, 86.918);
+    tl.to("#cap-26", { opacity: 1, duration: 0.12, ease: "power2.out" }, 86.918);
+    tl.to("#cap-26", { opacity: 0, duration: 0.12, ease: "power2.in" }, 90.580);
+    tl.set("#cap-26", { opacity: 0, visibility: "hidden" }, 90.700);
+    tl.set("#cap-27", { visibility: "visible", opacity: 0 }, 90.700);
+    tl.to("#cap-27", { opacity: 1, duration: 0.12, ease: "power2.out" }, 90.700);
+    tl.to("#cap-27", { opacity: 0, duration: 0.12, ease: "power2.in" }, 93.123);
+    tl.set("#cap-27", { opacity: 0, visibility: "hidden" }, 93.243);
+    tl.set("#cap-28", { visibility: "visible", opacity: 0 }, 95.804);
+    tl.to("#cap-28", { opacity: 1, duration: 0.12, ease: "power2.out" }, 95.804);
+    tl.to("#cap-28", { opacity: 0, duration: 0.12, ease: "power2.in" }, 98.701);
+    tl.set("#cap-28", { opacity: 0, visibility: "hidden" }, 98.821);
+    tl.set("#cap-29", { visibility: "visible", opacity: 0 }, 98.821);
+    tl.to("#cap-29", { opacity: 1, duration: 0.12, ease: "power2.out" }, 98.821);
+    tl.to("#cap-29", { opacity: 0, duration: 0.12, ease: "power2.in" }, 102.509);
+    tl.set("#cap-29", { opacity: 0, visibility: "hidden" }, 102.629);
+    tl.set("#cap-30", { visibility: "visible", opacity: 0 }, 102.629);
+    tl.to("#cap-30", { opacity: 1, duration: 0.12, ease: "power2.out" }, 102.629);
+    tl.to("#cap-30", { opacity: 0, duration: 0.12, ease: "power2.in" }, 105.881);
+    tl.set("#cap-30", { opacity: 0, visibility: "hidden" }, 106.001);
+    tl.set("#cap-31", { visibility: "visible", opacity: 0 }, 106.001);
+    tl.to("#cap-31", { opacity: 1, duration: 0.12, ease: "power2.out" }, 106.001);
+    tl.to("#cap-31", { opacity: 0, duration: 0.12, ease: "power2.in" }, 108.503);
+    tl.set("#cap-31", { opacity: 0, visibility: "hidden" }, 108.623);
+    tl.set("#cap-32", { visibility: "visible", opacity: 0 }, 108.623);
+    tl.to("#cap-32", { opacity: 1, duration: 0.12, ease: "power2.out" }, 108.623);
+    tl.to("#cap-32", { opacity: 0, duration: 0.12, ease: "power2.in" }, 112.187);
+    tl.set("#cap-32", { opacity: 0, visibility: "hidden" }, 112.307);
+    tl.set("#cap-33", { visibility: "visible", opacity: 0 }, 112.307);
+    tl.to("#cap-33", { opacity: 1, duration: 0.12, ease: "power2.out" }, 112.307);
+    tl.to("#cap-33", { opacity: 0, duration: 0.12, ease: "power2.in" }, 114.684);
+    tl.set("#cap-33", { opacity: 0, visibility: "hidden" }, 114.804);
+    tl.set("#cap-34", { visibility: "visible", opacity: 0 }, 117.332);
+    tl.to("#cap-34", { opacity: 1, duration: 0.12, ease: "power2.out" }, 117.332);
+    tl.to("#cap-34", { opacity: 0, duration: 0.12, ease: "power2.in" }, 120.899);
+    tl.set("#cap-34", { opacity: 0, visibility: "hidden" }, 121.019);
+    tl.set("#cap-35", { visibility: "visible", opacity: 0 }, 121.019);
+    tl.to("#cap-35", { opacity: 1, duration: 0.12, ease: "power2.out" }, 121.019);
+    tl.to("#cap-35", { opacity: 0, duration: 0.12, ease: "power2.in" }, 123.823);
+    tl.set("#cap-35", { opacity: 0, visibility: "hidden" }, 123.943);
+    tl.set("#cap-36", { visibility: "visible", opacity: 0 }, 123.943);
+    tl.to("#cap-36", { opacity: 1, duration: 0.12, ease: "power2.out" }, 123.943);
+    tl.to("#cap-36", { opacity: 0, duration: 0.12, ease: "power2.in" }, 125.299);
+    tl.set("#cap-36", { opacity: 0, visibility: "hidden" }, 125.419);
+    tl.set("#cap-37", { visibility: "visible", opacity: 0 }, 125.419);
+    tl.to("#cap-37", { opacity: 1, duration: 0.12, ease: "power2.out" }, 125.419);
+    tl.to("#cap-37", { opacity: 0, duration: 0.12, ease: "power2.in" }, 129.362);
+    tl.set("#cap-37", { opacity: 0, visibility: "hidden" }, 129.482);
+    tl.set("#cap-38", { visibility: "visible", opacity: 0 }, 129.482);
+    tl.to("#cap-38", { opacity: 1, duration: 0.12, ease: "power2.out" }, 129.482);
+    tl.to("#cap-38", { opacity: 0, duration: 0.12, ease: "power2.in" }, 130.974);
+    tl.set("#cap-38", { opacity: 0, visibility: "hidden" }, 131.094);
+    tl.set("#cap-39", { visibility: "visible", opacity: 0 }, 131.094);
+    tl.to("#cap-39", { opacity: 1, duration: 0.12, ease: "power2.out" }, 131.094);
+    tl.to("#cap-39", { opacity: 0, duration: 0.12, ease: "power2.in" }, 135.012);
+    tl.set("#cap-39", { opacity: 0, visibility: "hidden" }, 135.132);
+    tl.set("#cap-40", { visibility: "visible", opacity: 0 }, 137.684);
+    tl.to("#cap-40", { opacity: 1, duration: 0.12, ease: "power2.out" }, 137.684);
+    tl.to("#cap-40", { opacity: 0, duration: 0.12, ease: "power2.in" }, 142.451);
+    tl.set("#cap-40", { opacity: 0, visibility: "hidden" }, 142.571);
+    tl.set("#cap-41", { visibility: "visible", opacity: 0 }, 142.571);
+    tl.to("#cap-41", { opacity: 1, duration: 0.12, ease: "power2.out" }, 142.571);
+    tl.to("#cap-41", { opacity: 0, duration: 0.12, ease: "power2.in" }, 146.921);
+    tl.set("#cap-41", { opacity: 0, visibility: "hidden" }, 147.041);
+    tl.set("#cap-42", { visibility: "visible", opacity: 0 }, 147.041);
+    tl.to("#cap-42", { opacity: 1, duration: 0.12, ease: "power2.out" }, 147.041);
+    tl.to("#cap-42", { opacity: 0, duration: 0.12, ease: "power2.in" }, 150.239);
+    tl.set("#cap-42", { opacity: 0, visibility: "hidden" }, 150.359);
+    tl.set("#cap-43", { visibility: "visible", opacity: 0 }, 152.924);
+    tl.to("#cap-43", { opacity: 1, duration: 0.12, ease: "power2.out" }, 152.924);
+    tl.to("#cap-43", { opacity: 0, duration: 0.12, ease: "power2.in" }, 155.533);
+    tl.set("#cap-43", { opacity: 0, visibility: "hidden" }, 155.653);
+    tl.set("#cap-44", { visibility: "visible", opacity: 0 }, 155.653);
+    tl.to("#cap-44", { opacity: 1, duration: 0.12, ease: "power2.out" }, 155.653);
+    tl.to("#cap-44", { opacity: 0, duration: 0.12, ease: "power2.in" }, 160.172);
+    tl.set("#cap-44", { opacity: 0, visibility: "hidden" }, 160.292);
+    tl.set("#cap-45", { visibility: "visible", opacity: 0 }, 160.292);
+    tl.to("#cap-45", { opacity: 1, duration: 0.12, ease: "power2.out" }, 160.292);
+    tl.to("#cap-45", { opacity: 0, duration: 0.12, ease: "power2.in" }, 163.106);
+    tl.set("#cap-45", { opacity: 0, visibility: "hidden" }, 163.226);
+    tl.set("#cap-46", { visibility: "visible", opacity: 0 }, 163.226);
+    tl.to("#cap-46", { opacity: 1, duration: 0.12, ease: "power2.out" }, 163.226);
+    tl.to("#cap-46", { opacity: 0, duration: 0.12, ease: "power2.in" }, 164.966);
+    tl.set("#cap-46", { opacity: 0, visibility: "hidden" }, 165.086);
+    tl.set("#cap-47", { visibility: "visible", opacity: 0 }, 165.086);
+    tl.to("#cap-47", { opacity: 1, duration: 0.12, ease: "power2.out" }, 165.086);
+    tl.to("#cap-47", { opacity: 0, duration: 0.12, ease: "power2.in" }, 168.729);
+    tl.set("#cap-47", { opacity: 0, visibility: "hidden" }, 168.849);
+    tl.set("#cap-48", { visibility: "visible", opacity: 0 }, 171.404);
+    tl.to("#cap-48", { opacity: 1, duration: 0.12, ease: "power2.out" }, 171.404);
+    tl.to("#cap-48", { opacity: 0, duration: 0.12, ease: "power2.in" }, 173.631);
+    tl.set("#cap-48", { opacity: 0, visibility: "hidden" }, 173.751);
+    tl.set("#cap-49", { visibility: "visible", opacity: 0 }, 173.751);
+    tl.to("#cap-49", { opacity: 1, duration: 0.12, ease: "power2.out" }, 173.751);
+    tl.to("#cap-49", { opacity: 0, duration: 0.12, ease: "power2.in" }, 177.071);
+    tl.set("#cap-49", { opacity: 0, visibility: "hidden" }, 177.191);
+    tl.set("#cap-50", { visibility: "visible", opacity: 0 }, 177.191);
+    tl.to("#cap-50", { opacity: 1, duration: 0.12, ease: "power2.out" }, 177.191);
+    tl.to("#cap-50", { opacity: 0, duration: 0.12, ease: "power2.in" }, 180.828);
+    tl.set("#cap-50", { opacity: 0, visibility: "hidden" }, 180.948);
+    tl.set("#cap-51", { visibility: "visible", opacity: 0 }, 180.948);
+    tl.to("#cap-51", { opacity: 1, duration: 0.12, ease: "power2.out" }, 180.948);
+    tl.to("#cap-51", { opacity: 0, duration: 0.12, ease: "power2.in" }, 182.734);
+    tl.set("#cap-51", { opacity: 0, visibility: "hidden" }, 182.854);
+    tl.set("#cap-52", { visibility: "visible", opacity: 0 }, 182.854);
+    tl.to("#cap-52", { opacity: 1, duration: 0.12, ease: "power2.out" }, 182.854);
+    tl.to("#cap-52", { opacity: 0, duration: 0.12, ease: "power2.in" }, 186.996);
+    tl.set("#cap-52", { opacity: 0, visibility: "hidden" }, 187.116);
+    tl.set("#cap-53", { visibility: "visible", opacity: 0 }, 189.668);
+    tl.to("#cap-53", { opacity: 1, duration: 0.12, ease: "power2.out" }, 189.668);
+    tl.to("#cap-53", { opacity: 0, duration: 0.12, ease: "power2.in" }, 193.198);
+    tl.set("#cap-53", { opacity: 0, visibility: "hidden" }, 193.318);
+    tl.set("#cap-54", { visibility: "visible", opacity: 0 }, 193.318);
+    tl.to("#cap-54", { opacity: 1, duration: 0.12, ease: "power2.out" }, 193.318);
+    tl.to("#cap-54", { opacity: 0, duration: 0.12, ease: "power2.in" }, 196.409);
+    tl.set("#cap-54", { opacity: 0, visibility: "hidden" }, 196.529);
+    tl.set("#cap-55", { visibility: "visible", opacity: 0 }, 196.529);
+    tl.to("#cap-55", { opacity: 1, duration: 0.12, ease: "power2.out" }, 196.529);
+    tl.to("#cap-55", { opacity: 0, duration: 0.12, ease: "power2.in" }, 199.239);
+    tl.set("#cap-55", { opacity: 0, visibility: "hidden" }, 199.359);
+    tl.set("#cap-56", { visibility: "visible", opacity: 0 }, 199.359);
+    tl.to("#cap-56", { opacity: 1, duration: 0.12, ease: "power2.out" }, 199.359);
+    tl.to("#cap-56", { opacity: 0, duration: 0.12, ease: "power2.in" }, 203.048);
+    tl.set("#cap-56", { opacity: 0, visibility: "hidden" }, 203.168);
+    tl.set("#cap-57", { visibility: "visible", opacity: 0 }, 203.168);
+    tl.to("#cap-57", { opacity: 1, duration: 0.12, ease: "power2.out" }, 203.168);
+    tl.to("#cap-57", { opacity: 0, duration: 0.12, ease: "power2.in" }, 206.410);
+    tl.set("#cap-57", { opacity: 0, visibility: "hidden" }, 206.530);
+    tl.set("#cap-58", { visibility: "visible", opacity: 0 }, 207.660);
+    tl.to("#cap-58", { opacity: 1, duration: 0.12, ease: "power2.out" }, 207.660);
+    tl.to("#cap-58", { opacity: 0, duration: 0.12, ease: "power2.in" }, 210.300);
+    tl.set("#cap-58", { opacity: 0, visibility: "hidden" }, 210.420);
+    tl.set("#cap-59", { visibility: "visible", opacity: 0 }, 210.420);
+    tl.to("#cap-59", { opacity: 1, duration: 0.12, ease: "power2.out" }, 210.420);
+    tl.to("#cap-59", { opacity: 0, duration: 0.12, ease: "power2.in" }, 213.765);
+    tl.set("#cap-59", { opacity: 0, visibility: "hidden" }, 213.885);
+    tl.set("#cap-60", { visibility: "visible", opacity: 0 }, 214.796);
+    tl.to("#cap-60", { opacity: 1, duration: 0.12, ease: "power2.out" }, 214.796);
+    tl.to("#cap-60", { opacity: 0, duration: 0.12, ease: "power2.in" }, 217.951);
+    tl.set("#cap-60", { opacity: 0, visibility: "hidden" }, 218.071);
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

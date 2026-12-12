@@ -1,0 +1,109 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #0c241f;
+      overflow: hidden;
+      font-family: 'Inter', sans-serif;
+    }
+    .cam-wrap {
+      position: absolute;
+      left: 0; top: 0;
+      width: 1920px; height: 1080px;
+      will-change: transform;
+    }
+    .cam-wrap video {
+      position: absolute;
+      left: 0; top: 0;
+      width: 1920px; height: 1080px;
+      object-fit: cover;
+      display: block;
+    }
+    .hl-svg {
+      position: absolute;
+      left: 0; top: 0;
+      width: 1920px; height: 1080px;
+      pointer-events: none;
+    }
+    .scene-badge {
+      position: absolute;
+      top: 22px;
+      right: 26px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: rgba(12, 36, 31, 0.92);
+      border: 1.5px solid rgba(52, 211, 153, 0.55);
+      color: #ffffff;
+      font-family: 'Outfit', 'Inter', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      direction: ltr;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+      z-index: 20;
+    }
+    .benefits-bar {
+      position: absolute;
+      top: 18px;
+      left: 36px;
+      right: 36px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: nowrap;
+      gap: 12px;
+      direction: ltr;
+      z-index: 20;
+      pointer-events: none;
+    }
+    .benefit-pill {
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+      gap: 8px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(12, 36, 31, 0.92);
+      border: 1.5px solid rgba(52, 211, 153, 0.55);
+      color: #ffffff;
+      font-size: 28px;
+      font-weight: 600;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+    }
+    .bp-check {
+      color: #34d399;
+      font-weight: 800;
+    }
+  </style>
+  <div id="root" data-composition-id="scene-intro" data-width="1920" data-height="1080">
+    <div id="scene-intro-cam" class="cam-wrap" data-layout-allow-overflow>
+      <video id="scene-intro-vid" class="clip" src="assets/clips/00-intro.mp4" muted playsinline data-start="0" data-duration="23.744" data-track-index="0"></video>
+      <svg class="hl-svg" viewBox="0 0 1920 1080" data-layout-ignore>
+        <g id="scene-intro-ev-0" opacity="0"><rect x="789" y="100" width="580" height="397" rx="16" fill="rgba(16,185,129,0.07)" stroke="#10b981" stroke-width="5"/></g><g id="scene-intro-ev-1" opacity="0"><rect x="862" y="354" width="218" height="58" rx="16" fill="rgba(245,158,11,0.09)" stroke="#f59e0b" stroke-width="5"/></g><g id="scene-intro-ev-2" opacity="0"><rect x="1070" y="354" width="227" height="58" rx="16" fill="rgba(245,158,11,0.09)" stroke="#f59e0b" stroke-width="5"/></g><g id="scene-intro-ev-3" opacity="0"><circle cx="1183" cy="383" r="46" fill="rgba(16,185,129,0.14)" stroke="#0d7a66" stroke-width="5"/><circle cx="1183" cy="383" r="58" fill="none" stroke="#10b981" stroke-width="3" stroke-dasharray="10 8"/></g><g id="scene-intro-ev-4" opacity="0"><rect x="1368" y="361" width="519" height="42" rx="14" fill="rgba(245,158,11,0.12)" stroke="#f59e0b" stroke-width="5"/><line x1="1628" y1="289" x2="1628" y2="351" stroke="#f59e0b" stroke-width="6" stroke-linecap="round"/><polygon points="1628,359 1615,341 1641,341" fill="#f59e0b"/><rect x="1396" y="243" width="384" height="48" rx="24" fill="#0c241f" stroke="#f59e0b" stroke-width="2.5"/><text x="1588" y="275" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="24" font-weight="700">Report auto dettes M+1</text></g><g id="scene-intro-ev-5" opacity="0"><rect x="271" y="549" width="792" height="235" rx="16" fill="rgba(16,185,129,0.07)" stroke="#10b981" stroke-width="5"/></g>
+      </svg>
+    </div>
+    <div class="scene-badge" id="scene-intro-badge">Gestion Centre de Collecte · Hors-Ligne</div>
+    
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+        tl.set("#scene-intro-cam", { x: 0, y: 0, scale: 1, transformOrigin: "0px 0px" }, 0);
+    tl.to("#scene-intro-cam", { x: -422.4, y: 0, scale: 1.28, duration: 0.65, ease: "power2.inOut" }, 5.500);
+    tl.to("#scene-intro-cam", { x: 0, y: 0, scale: 1, duration: 0.6, ease: "power2.inOut" }, 13.400);
+    tl.to("#scene-intro-cam", { x: -422.4, y: 0, scale: 1.22, duration: 0.65, ease: "power2.inOut" }, 15.200);
+    tl.to("#scene-intro-cam", { x: 0, y: 0, scale: 1, duration: 0.6, ease: "power2.inOut" }, 20.800);
+        tl.fromTo("#scene-intro-ev-0", { opacity: 0, scale: 0.96, transformOrigin: "1079px 299px" }, { opacity: 1, scale: 1, duration: 0.3, ease: "power3.out" }, 1.942);
+    tl.to("#scene-intro-ev-0", { opacity: 0, duration: 0.3, ease: "power2.in" }, 4.342);
+    tl.fromTo("#scene-intro-ev-1", { opacity: 0, scale: 0.96, transformOrigin: "971px 383px" }, { opacity: 1, scale: 1, duration: 0.3, ease: "power3.out" }, 6.540);
+    tl.to("#scene-intro-ev-1", { opacity: 0, duration: 0.3, ease: "power2.in" }, 8.940);
+    tl.fromTo("#scene-intro-ev-2", { opacity: 0, scale: 0.96, transformOrigin: "1183px 383px" }, { opacity: 1, scale: 1, duration: 0.3, ease: "power3.out" }, 11.536);
+    tl.to("#scene-intro-ev-2", { opacity: 0, duration: 0.3, ease: "power2.in" }, 13.936);
+    tl.fromTo("#scene-intro-ev-3", { opacity: 0, scale: 0.72, transformOrigin: "1183px 383px" }, { opacity: 1, scale: 1, duration: 0.24, ease: "back.out(1.6)" }, 14.272);
+    tl.to("#scene-intro-ev-3", { opacity: 0, scale: 1.15, duration: 0.25, ease: "power2.in" }, 15.602);
+    tl.fromTo("#scene-intro-ev-4", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, 15.645);
+    tl.to("#scene-intro-ev-4", { opacity: 0, duration: 0.28, ease: "power2.in" }, 18.345);
+    tl.fromTo("#scene-intro-ev-5", { opacity: 0, scale: 0.96, transformOrigin: "667px 667px" }, { opacity: 1, scale: 1, duration: 0.3, ease: "power3.out" }, 18.416);
+    tl.to("#scene-intro-ev-5", { opacity: 0, duration: 0.3, ease: "power2.in" }, 20.816);
+    tl.fromTo("#scene-intro-badge", { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.15);
+    window.__timelines["scene-intro"] = tl;
+  </script>
+</template>

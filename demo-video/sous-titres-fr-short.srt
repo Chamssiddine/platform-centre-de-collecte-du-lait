@@ -1,0 +1,67 @@
+1
+00:00:04,600 --> 00:00:07,928
+Gérer un centre de collecte de lait, c'est suivre chaque jour des
+
+2
+00:00:07,928 --> 00:00:10,437
+dizaines de producteurs et plusieurs collecteurs,
+
+3
+00:00:10,437 --> 00:00:12,741
+calculer les dettes et les crédits de chacun,
+
+4
+00:00:12,741 --> 00:00:15,200
+et les reporter correctement d'un mois à l'autre.
+
+5
+00:00:15,200 --> 00:00:18,812
+Sans une vue claire des chiffres, les erreurs coûtent cher.
+
+6
+00:00:18,812 --> 00:00:21,534
+Ce logiciel gère vos producteurs et collecteurs,
+
+7
+00:00:21,534 --> 00:00:24,426
+reporte automatiquement les dettes au mois suivant,
+
+8
+00:00:24,426 --> 00:00:27,375
+et vous donne des analyses claires, même hors-ligne.
+
+9
+00:00:28,344 --> 00:00:31,132
+L'application regroupe tout au même endroit :
+
+10
+00:00:31,132 --> 00:00:33,735
+tableau analytique, saisie de la collecte,
+
+11
+00:00:33,735 --> 00:00:37,205
+historique, rapport mensuel et paie, quai et débitmètre,
+
+12
+00:00:37,205 --> 00:00:39,819
+clients usines, producteurs et collecteurs.
+
+13
+00:00:39,819 --> 00:00:43,043
+Elle exporte en PDF arabe ou français et en Excel,
+
+14
+00:00:43,043 --> 00:00:45,494
+et sauvegarde vos données chaque jour.
+
+15
+00:00:46,448 --> 00:00:49,208
+Une collecte maîtrisée, des comptes clairs,
+
+16
+00:00:49,208 --> 00:00:52,673
+et des documents prêts à imprimer, même sans internet.
+
+17
+00:00:53,584 --> 00:00:56,859
+Contactez Horizon Pesage pour une démonstration.

@@ -1,4 +1,4 @@
-# Horizon Lait — Plateforme Centre de Collecte de Lait
+# Horizon Lait — Logiciel de gestion du lait
 
 Application desktop (Electron) et web 100% hors-ligne dédiée à la gestion complète d'un centre de collecte de lait.
 
@@ -9,7 +9,7 @@ Application desktop (Electron) et web 100% hors-ligne dédiée à la gestion com
 - **Rapport Mensuel & Paie** : Bilan mensuel fidèle au style Excel (codes cyan, Dette jaune, Crédit rouge), export classeur multi-onglets, suivi **Paie & Émargement** (`À payer`, `Partiel`, `Payé ✓`) et **Feuille d'Émargement PDF** avec signatures.
 - **Quai & Débitmètre** : lecture Web Serial + simulateur de pompe, contrôle Écart Débitmètre vs Déclaré.
 - **Clients Usines & Bons de Réception Lait Frais** : gestion CLN / Vitalait / Délice, Code Frn, Qté Acceptée/Rejetée, contrôles labo (`DS`, `MG`, `H2O`, `P/F`), Bon PDF officiel et encaissements clients.
-- **Profils Complets Producteurs & Collecteurs** : historique 6 mois avec report automatique `Crédit → Dette` du mois suivant, paiement dette 1-clic, feuille de route 3 jours.
+- **Profils Complets Producteurs & Collecteurs** : historique complet conservé sans suppression avec report automatique `Crédit → Dette` du mois suivant, paiement dette 1-clic, feuille de route 3 jours.
 - **Sécurité & Fiabilité** : Mode Démo isolé (`LaitCollecteDB_DEMO`), sauvegardes automatiques quotidiennes & 1-clic, import Excel hors-ligne (`.xlsx`/`.xls`/`.csv`), guides interactifs étape par étape.
 
 ## Démarrage Rapide
